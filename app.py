@@ -4928,6 +4928,13 @@ if current_page == "dashboard":
           font-size:13px !important;font-weight:500 !important;line-height:1.35 !important;color:#6B6785 !important;white-space:normal !important;
         }
         __P__:nth-child(n) .kpi-badge{display:none !important;}
+
+        /* Criteria weights | Final ranking | Recommended supplier: one height, one top, equal gaps */
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row1 [data-testid="stHorizontalBlock"]{gap:16px !important;align-items:stretch !important;}
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row1 .dc-card.dc-card.dc-card{
+          height:300px !important;min-height:300px !important;max-height:300px !important;
+          width:100% !important;margin:0 !important;box-sizing:border-box !important;
+        }
         </style>
         """.replace("__P__", "html body .stApp:has(.st-key-dc_row1) .status-strip .status-cell"),
         unsafe_allow_html=True,
