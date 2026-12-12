@@ -4550,6 +4550,7 @@ elif current_page == "results":
         unsafe_allow_html=True,
     )
     # Why the winner won: a short, styled explanation card
+    why_html = ""
     _names_arr = active_df["Company"].astype(str).values
     try:
         _wi = int(np.where(_names_arr == str(winner_company))[0][0])
@@ -4576,15 +4577,14 @@ elif current_page == "results":
             """,
             unsafe_allow_html=True,
         )
-        st.markdown(
-            f"<div class='why-card'><div class='why-icon'>🏆</div><div>"
+        why_html = (
+            f"<div class='why-card'><div>"
             f"<div class='why-title'>Why this company wins</div>"
             f"<div class='why-name'>{esc(str(winner_company))}</div>"
             f"<div class='why-chips'>"
             f"<span class='why-chip a'>Strongest: {esc(CRITERIA[_bj])} ({_share[_bj]:.0f}% of its score)</span>"
             f"<span class='why-chip b'>Top weight: {esc(CRITERIA[_tw])} ({float(display_pcts[_tw]):.0f}%)</span>"
-            f"</div></div></div>",
-            unsafe_allow_html=True,
+            f"</div></div></div>"
         )
     except Exception:
         pass
@@ -4612,7 +4612,18 @@ elif current_page == "results":
         f"TOPSIS selects <b>{esc(topsis_top1)}</b> ({winner_topsis:.2f}) while AHP favors <b>{esc(ahp_top1)}</b>. "
         f"Top weight: <b>{esc(top_crit_name)}</b> ({top_crit_pct}%)."
     )
+    # Recommendation banner on the left (2/3), "why it wins" card on the right (1/3), same height
     st.markdown(
+        "<style>"
+        "html body .stApp .st-key-winrow .rec-banner,html body .stApp .st-key-winrow .why-card{"
+        "min-height:150px !important;margin:0 !important;box-sizing:border-box !important;}"
+        "html body .stApp .st-key-winrow [data-testid='stMarkdownContainer']{margin-bottom:0 !important;}"
+        "</style>",
+        unsafe_allow_html=True,
+    )
+    col_rec, col_why = st.container(key="winrow").columns([2, 1], gap="medium")
+    col_why.markdown(why_html, unsafe_allow_html=True)
+    col_rec.markdown(
         f"<div class='rec-banner'>"
         f"<div class='rb-left'><div class='rb-icon'>{icon('winner_cup', color='#FDE68A', size=21)}</div>"
         f"<div><div class='rb-kicker'>Recommended shipping partner</div>"
