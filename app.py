@@ -52,7 +52,7 @@ CRITERIA_UNITS = [
 ]
 CRITERIA_TYPES = ["Cost", "Cost", "Cost", "Benefit", "Cost"]
 CRITERIA_ICONS = ["tag", "zap", "shield", "globe", "wallet"]
-CRITERIA_ACCENTS = ["#64748B", "#64748B", "#64748B", "#64748B", "#64748B"]
+CRITERIA_ACCENTS = ["#6C5CE7", "#8879EF", "#A99EF5", "#C5BDF8", "#E99555"]
 
 DEFAULT_PCT_WEIGHTS = [34, 26, 19, 12, 9]
 
@@ -99,10 +99,10 @@ ORANGE = "#F97316"
 ORANGE_DARK = "#EA580C"
 ORANGE_SOFT = "#FFF7ED"
 ORANGE_BORDER = "#FDBA74"
-GOLD = "#D6A06B"
-GOLD_DARK = "#B96B2C"
-VIOLET = "#475569"
-VIOLET_DARK = "#334155"
+GOLD = "#F4B15F"
+GOLD_DARK = "#D9772B"
+VIOLET = "#6C5CE7"
+VIOLET_DARK = "#5142C8"
 NAVY_SIDEBAR = "#0B1021"
 GREEN = "#10B981"
 
@@ -3820,7 +3820,7 @@ if current_page == "dashboard":
     if hero_bg_uri:
         st.markdown(hero_bg_css, unsafe_allow_html=True)
 
-    _pal = ["#334155", "#64748B", "#94A3B8", "#CBD5E1", "#A5AFC0", "#7C8798", "#E2E8F0"]
+    _pal = ["#6C5CE7", "#8879EF", "#A99EF5", "#C5BDF8", "#E99555", "#F2B77D", "#D8D1FA"]
     _pcts = [float(v) for v in display_pcts]
     _tot = max(sum(_pcts), 1e-9)
     _acc, _stops = 0.0, []
@@ -3842,7 +3842,7 @@ if current_page == "dashboard":
     for _, r_row in ranked_df.iterrows():
         rk = int(r_row["Display_Rank"])
         cls_first = " first" if rk == 1 else ""
-        _rk_bg = "#FCE7D5" if rk == 1 else "#EEF1F5"
+        _rk_bg = "#FFF0E3" if rk == 1 else "#F1EEFF"
         rank_rows.append(
             f"<div class='dc-rk{cls_first}'><div class='num' style='background:{_rk_bg};color:#1E1B4B;'>{rk}</div>"
             f"<div class='nm'>{esc(str(r_row['Company']))}</div>"
@@ -3971,7 +3971,7 @@ if current_page == "dashboard":
     for _, r_row in ranked_df.sort_values(["AHP_Rank", "Company"]).iterrows():
         rk = int(r_row["AHP_Rank"])
         cls_first = " first" if rk == 1 else ""
-        _rk_bg = "#FCE7D5" if rk == 1 else "#EEF1F5"
+        _rk_bg = "#FFF0E3" if rk == 1 else "#F1EEFF"
         _ahp_rows.append(
             f"<div class='dc-rk{cls_first}'><div class='num' style='background:{_rk_bg};color:#1E1B4B;'>{rk}</div>"
             f"<div class='nm'>{esc(str(r_row['Company']))}</div>"
@@ -5271,52 +5271,66 @@ if current_page == "dashboard":
     )
 
 
+
+
 # =====================================================================
-# NEXUS COHESIVE PALETTE — restrained slate + one orange accent
+# NEXUS COHESIVE PALETTE — violet-led, warm orange accent
 # =====================================================================
 st.markdown(
     """
     <style>
-      :root { --nx-ink:#243244; --nx-muted:#687789; --nx-line:#E4E9EF; --nx-accent:#EA7A2F; }
-      .stApp { background:#F5F7FA !important; color:#243244 !important; }
+      :root {
+        --nx-ink:#292442; --nx-muted:#77728D; --nx-line:#E9E5F5;
+        --nx-canvas:#F8F7FC; --nx-surface:#FFFFFF;
+        --nx-purple:#6C5CE7; --nx-purple-dark:#5142C8;
+        --nx-purple-soft:#F1EEFF; --nx-orange:#F28A45; --nx-orange-soft:#FFF1E6;
+      }
+      .stApp { background:var(--nx-canvas) !important; color:var(--nx-ink) !important; }
       .stApp [data-testid="stHeader"] { background:transparent !important; }
-      .stApp [data-testid="stVerticalBlockBorderWrapper"], .stApp [data-testid="stExpander"],
-      .stApp [data-testid="stForm"], .stApp [data-testid="stDataFrame"], .stApp [data-testid="stTable"] {
-        border-color:#E4E9EF !important; border-radius:13px !important;
-        box-shadow:0 2px 9px rgba(36,50,68,.035) !important;
+      .stApp h1,.stApp h2,.stApp h3,.stApp h4 { color:var(--nx-ink) !important; }
+      .stApp p,.stApp li,.stApp label { color:#625D78; }
+      .stApp small,.stApp [data-testid="stCaptionContainer"] { color:var(--nx-muted) !important; }
+
+      /* Consistent white cards, soft lavender outlines, restrained shadows. */
+      .stApp [data-testid="stVerticalBlockBorderWrapper"],
+      .stApp [data-testid="stExpander"], .stApp [data-testid="stForm"],
+      .stApp [data-testid="stDataFrame"], .stApp [data-testid="stTable"] {
+        border-color:var(--nx-line) !important; border-radius:13px !important;
+        box-shadow:0 3px 12px rgba(65,48,130,.045) !important;
       }
-      .stApp [data-testid="stVerticalBlockBorderWrapper"] { background:#FFFFFF !important; }
-      .stApp h1,.stApp h2,.stApp h3,.stApp h4,.stApp [data-testid="stMarkdownContainer"] strong { color:#243244 !important; }
-      .stApp p,.stApp li,.stApp label { color:#526174; }
-      .stApp small,.stApp [data-testid="stCaptionContainer"] { color:#748195 !important; }
+      .stApp [data-testid="stVerticalBlockBorderWrapper"] { background:#fff !important; }
+      .stApp .dc-card { background:#fff !important; border:1px solid var(--nx-line) !important;
+        box-shadow:0 3px 12px rgba(65,48,130,.05) !important; border-radius:13px !important; }
+      .stApp .dc-title,.stApp .dc-rk .nm,.stApp .dc-lg,.stApp .dc-xl div,
+      .stApp .dc-donut .dc-hole b { color:var(--nx-ink) !important; }
+      .stApp .dc-sub,.stApp .dc-ins { color:#77728D !important; }
+      .stApp .dc-rk .num { background:var(--nx-purple-soft) !important; color:var(--nx-purple-dark) !important; }
+      .stApp .dc-rk .num.t1 { background:var(--nx-orange-soft) !important; color:#B85C20 !important; }
+      .stApp .dc-rk .sc,.stApp .dc-rk .sc.o { background:#F3F0FC !important; color:#5B4CB5 !important; }
+      .stApp .dc-win { background:#fff !important; border:1px solid #E6E0FA !important; }
+      .stApp .dc-win .rib { background:var(--nx-orange-soft) !important; color:#B85C20 !important; }
+      .stApp .dc-win .nm { background:var(--nx-purple-dark) !important; }
+      .stApp .dc-win .sc b { color:var(--nx-orange) !important; }
+      .stApp .dc-ins i { background:var(--nx-orange-soft) !important; color:#C66A2C !important;
+        border:1px solid #F6D8C2 !important; }
+      .stApp .st-key-dc_row2 .dc-card.keyins { background:#fff !important; border-color:var(--nx-line) !important; }
+
+      /* Purple is the single primary action color; orange is for emphasis only. */
       .stApp .stButton>button,.stApp [data-testid="stDownloadButton"]>button {
-        background:#475569 !important; color:#fff !important; border:1px solid #475569 !important;
-        border-radius:9px !important; box-shadow:none !important;
-      }
+        background:var(--nx-purple) !important; color:#fff !important;
+        border:1px solid var(--nx-purple) !important; border-radius:9px !important; box-shadow:none !important; }
       .stApp .stButton>button:hover,.stApp [data-testid="stDownloadButton"]>button:hover {
-        background:#334155 !important; border-color:#334155 !important; color:#fff !important;
-      }
-      .stApp input,.stApp textarea,.stApp [data-baseweb="select"]>div,.stApp [data-testid="stNumberInput"] button {
-        border-color:#D8E0E8 !important; border-radius:9px !important;
-      }
-      .stApp input:focus,.stApp textarea:focus { border-color:#EA9A62 !important; box-shadow:0 0 0 1px rgba(234,122,47,.16) !important; }
-      .stApp [role="tab"][aria-selected="true"] { color:#334155 !important; border-bottom-color:#EA7A2F !important; }
-      .stApp a { color:#B9652B !important; }
-      .stApp [data-testid="stAlert"] { border:1px solid #E2E8F0 !important; border-radius:10px !important; background:#F8FAFC !important; color:#475569 !important; }
-      .stApp .dc-card { background:#fff !important; border:1px solid #E3E8EE !important; box-shadow:0 2px 10px rgba(36,50,68,.045) !important; border-radius:13px !important; }
-      .stApp .dc-title,.stApp .dc-rk .nm,.stApp .dc-lg,.stApp .dc-xl div { color:#334155 !important; }
-      .stApp .dc-sub,.stApp .dc-ins { color:#687789 !important; }
-      .stApp .dc-donut .dc-hole b { color:#334155 !important; }
-      .stApp .dc-rk .num { background:#EEF1F5 !important; color:#475569 !important; }
-      .stApp .dc-rk .num.t1 { background:#FFF0E4 !important; color:#B9652B !important; }
-      .stApp .dc-rk .sc,.stApp .dc-rk .sc.o { background:#EEF1F5 !important; color:#475569 !important; }
-      .stApp .dc-win { background:#fff !important; border:1px solid #E3E8EE !important; }
-      .stApp .dc-win .rib { background:#FFF0E4 !important; color:#A95825 !important; }
-      .stApp .dc-win .nm { background:#334155 !important; }
-      .stApp .dc-win .sc b { color:#EA7A2F !important; }
-      .stApp .dc-ins i { background:#FFF0E4 !important; color:#B9652B !important; border:1px solid #F2D4BE !important; }
-      .stApp .st-key-dc_row2 .dc-card.keyins { background:#fff !important; border-color:#E3E8EE !important; }
-      .stApp .st-key-hero { box-shadow:0 3px 14px rgba(36,50,68,.07) !important; }
+        background:var(--nx-purple-dark) !important; border-color:var(--nx-purple-dark) !important; }
+      .stApp [role="tab"][aria-selected="true"] { color:var(--nx-purple-dark) !important;
+        border-bottom-color:var(--nx-orange) !important; }
+      .stApp a { color:var(--nx-purple-dark) !important; }
+      .stApp input,.stApp textarea,.stApp [data-baseweb="select"]>div,
+      .stApp [data-testid="stNumberInput"] button { border-color:#DED8F0 !important; border-radius:9px !important; }
+      .stApp input:focus,.stApp textarea:focus { border-color:#A99EF5 !important;
+        box-shadow:0 0 0 1px rgba(108,92,231,.15) !important; }
+      .stApp [data-testid="stAlert"] { border:1px solid #E9E5F5 !important; border-radius:10px !important;
+        background:#F5F2FF !important; color:#514A70 !important; }
+      .stApp .st-key-hero { box-shadow:0 3px 14px rgba(65,48,130,.07) !important; }
       @media(max-width:900px){ .stApp .dc-card { border-radius:11px !important; } }
     </style>
     """, unsafe_allow_html=True,
