@@ -4032,7 +4032,7 @@ if current_page == "dashboard":
             unsafe_allow_html=True,
         )
     st.markdown(
-        f"<style>.stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins{{background:linear-gradient(rgba(255,255,255,0.15),rgba(255,255,255,0.15)),url('data:image/jpeg;base64,{KEY_ART_B64}') center/cover no-repeat !important;}}</style>",
+        f"<style>.stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins{{background:linear-gradient(rgba(255,255,255,0.45),rgba(255,255,255,0.45)),url('data:image/jpeg;base64,{KEY_ART_B64}') center/cover no-repeat !important;}}</style>",
         unsafe_allow_html=True,
     )
     with c_ins:
@@ -4958,6 +4958,15 @@ if current_page == "dashboard":
         /* "View details" / "View analysis" sit beside the switch icon instead of under it */
         html body .stApp .st-key-dc_wts .st-key-dash_edit_weights,
         html body .stApp .st-key-dc_rank .st-key-dash_full_analysis{right:54px !important;}
+        /* Key insights: each line on a soft white panel so it reads clearly over the picture */
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins .dc-ins{
+          background:rgba(255,255,255,0.90) !important;border:1px solid #E6E0F5 !important;border-radius:12px !important;
+          box-shadow:0 3px 10px rgba(30,27,75,.08) !important;padding:9px 12px !important;margin-top:9px !important;
+          align-items:center !important;font-size:14px !important;font-weight:700 !important;
+        }
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins .dc-ins span{
+          color:#14112E !important;text-shadow:none !important;
+        }
         </style>
         """.replace("__P__", "html body .stApp:has(.st-key-dc_row1) .status-strip .status-cell"),
         unsafe_allow_html=True,
