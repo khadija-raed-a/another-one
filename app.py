@@ -4920,18 +4920,22 @@ st.markdown(
 )
 
 # =====================================================================
-# DECISION DASHBOARD ONLY: zoom out just enough that the whole page fits the window (no scrolling)
+# FIT EVERY PAGE TO THE WINDOW (no scrolling)
 # =====================================================================
-# The script only touches the dashboard's content area (.block-container). It measures how far the page
-# overflows its scroll area, shrinks it by exactly that ratio, and re-checks on window / sidebar resize.
-# Other pages are left alone, and the zoom is removed again as soon as you leave the dashboard.
+# One small script measures how tall the page content is against the window and scales only the content
+# area (.block-container) so it "just fits":
+#   - Decision dashboard: zoom OUT only (never enlarged).
+#   - Company data / Weights & comparisons / Results & ranking / Methodology: zoom IN when the page is
+#     shorter than the window (up to MAX_ZOOM_IN) and zoom OUT when it is taller.
+# It re-checks on window / sidebar resize and whenever the page content changes. Below 1100px wide it does nothing.
 components.html(
     '''
     <script>
     (function() {
       const win = window.parent, doc = win.document;
       if (win.__dashFit) { try { win.__dashFit.stop(); } catch (e) {} }
-      const MIN_ZOOM = 0.5;      // never shrink below this; the page scrolls instead
+      const MIN_ZOOM = 0.5;       // never shrink below this; the page scrolls instead
+      const MAX_ZOOM_IN = 1.3;    // how far the non-dashboard pages may be enlarged
       let timer = null, ro = null, mo = null, watched = null;
 
       function mainEl() {
@@ -4942,31 +4946,48 @@ components.html(
         bc.style.removeProperty('max-width');
         bc.style.removeProperty('box-sizing');
       }
+      function apply(bc, z) {
+        if (Math.abs(z - 1) < 0.001) { clear(bc); return; }
+        bc.style.setProperty('zoom', z.toFixed(4), 'important');
+        bc.style.setProperty('max-width', 'none', 'important');
+        bc.style.setProperty('box-sizing', 'border-box', 'important');
+      }
+      function fits(main, bc, z) {
+        apply(bc, z);
+        return main.scrollHeight <= main.clientHeight + 1;
+      }
       function fit() {
         const main = mainEl();
         if (!main) return;
         const bc = main.querySelector('.block-container');
         if (!bc) return;
         if (watched !== main && ro) { ro.disconnect(); ro.observe(main); watched = main; }
+        clear(bc);                                    // always measure from the natural size
+        if (win.innerWidth < 1100) return;
         const isDash = !!main.querySelector('.st-key-dc_row1');
-        clear(bc);                                  // always measure from the natural size
-        if (!isDash || win.innerWidth < 1100) return;
-        let z = 1;
-        for (let i = 0; i < 8; i++) {
-          const sh = main.scrollHeight, ch = main.clientHeight;
-          if (sh <= ch + 1) break;                  // already fits
-          z = Math.max(MIN_ZOOM, z * (ch / sh) * 0.995);
-          bc.style.setProperty('zoom', z.toFixed(4), 'important');
-          bc.style.setProperty('max-width', 'none', 'important');
-          bc.style.setProperty('box-sizing', 'border-box', 'important');
-          if (z <= MIN_ZOOM) break;
+        const maxZ = isDash ? 1 : MAX_ZOOM_IN;        // dashboard: zoom out only
+        let lo, hi;
+        if (fits(main, bc, 1)) {
+          if (maxZ <= 1) { clear(bc); return; }      // already fits, nothing to enlarge
+          if (fits(main, bc, maxZ)) return;           // fits even at the maximum zoom-in: keep it
+          lo = 1; hi = maxZ;                          // lo fits, hi does not
+        } else {
+          if (!fits(main, bc, MIN_ZOOM)) { apply(bc, MIN_ZOOM); return; }   // too tall even at the minimum
+          lo = MIN_ZOOM; hi = 1;
         }
+        for (let i = 0; i < 9; i++) {                 // find the largest zoom that still fits
+          const mid = (lo + hi) / 2;
+          if (fits(main, bc, mid)) lo = mid; else hi = mid;
+        }
+        let z = lo * 0.997;                           // tiny margin so rounding never shows a scrollbar
+        if (!fits(main, bc, z)) z = lo * 0.99;
+        apply(bc, z);
       }
       function schedule() {
         clearTimeout(timer);
         timer = setTimeout(function () {
           fit();
-          setTimeout(fit, 350);                     // once more after fonts / charts settle
+          setTimeout(fit, 350);                       // once more after fonts / charts settle
         }, 60);
       }
       function stop() {
@@ -4980,7 +5001,7 @@ components.html(
 
       win.addEventListener('resize', schedule);
       if (win.ResizeObserver) { ro = new win.ResizeObserver(schedule); }
-      mo = new win.MutationObserver(schedule);     // childList only, so our own style changes never re-trigger it
+      mo = new win.MutationObserver(schedule);       // childList only, so our own style changes never re-trigger it
       mo.observe(doc.body, { childList: true, subtree: true });
       win.__dashFit = { stop: stop };
       schedule();
