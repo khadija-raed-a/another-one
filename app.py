@@ -4920,6 +4920,29 @@ st.markdown(
 )
 
 # =====================================================================
+# FILL THE WINDOW ON EVERY PAGE
+# =====================================================================
+# Below 1600px wide the whole app is scaled to 85% (see the .stApp zoom rule above). The matching "make the
+# scroll area taller by 1/0.85" rule only existed inside the dashboard block, so on every other page the
+# scroll area stopped at ~85% of the window height: an empty band at the bottom and content cut off mid-page.
+st.markdown(
+    """
+    <style>
+    @media (min-width: 1100px) and (max-width: 1599px) {
+      [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+        height: calc(100vh / 0.85) !important; max-height: calc(100vh / 0.85) !important;
+        overflow-y: auto !important; overflow-x: hidden !important;
+      }
+      [data-testid="stSidebar"], [data-testid="stSidebarContent"] {
+        min-height: calc(100vh / 0.85) !important; height: auto !important;
+      }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+# =====================================================================
 # FIT EVERY PAGE TO THE WINDOW (no scrolling)
 # =====================================================================
 # One small script measures how tall the page content is against the window and scales only the content
