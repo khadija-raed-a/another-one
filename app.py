@@ -4832,29 +4832,187 @@ elif current_page == "results":
 # VIEW 5: METHODOLOGY (STEP-BY-STEP EXPLANATION & FORMULAS)
 # =====================================================================
 elif current_page == "methodology":
+    def _m_title(icon_name, color, text):
+        return f"<div class='cmp-title' style='font-size:16px;'>{title_icon(icon_name, color)}{text}</div>"
+
+    def _m_p(text):
+        return f"<p style='font-size:13px;color:#475569;line-height:1.6;margin:6px 0 8px 0;'>{text}</p>"
+
+    def _m_formula(text):
+        return f"<div class='formula-box'>{text}</div>"
+
+    def _m_table(headers, rows, right_from=None):
+        def _al(i):
+            return " style='text-align:right;'" if right_from is not None and i >= right_from else ""
+        th = "".join(f"<th{_al(i)}>{h}</th>" for i, h in enumerate(headers))
+        body = "".join(
+            "<tr>" + "".join(f"<td{_al(i)}>{c}</td>" for i, c in enumerate(r)) + "</tr>"
+            for r in rows
+        )
+        return f"<table class='res-table'><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>"
+
+    _n_crit = len(CRITERIA)
+    _n_pairs = _n_crit * (_n_crit - 1) // 2
+
+    # ---- 0 · Big picture -------------------------------------------------
     with st.container(border=True):
         st.markdown(
-            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('sparkles', VIOLET)}1 · Analytic Hierarchy Process (AHP) — Finding criterion weights</div>"
-            "<p style='font-size:13px;color:#475569;line-height:1.6;margin:6px 0 8px 0;'>"
-            "Instead of guessing percentages directly, AHP compares criteria in pairs on the 1–9 Saaty scale and computes the principal eigenvector weights. "
-            "It then verifies logical consistency using the Consistency Ratio (CR):</p>"
-            "<div class='formula-box'>CI = (λmax − n) / (n − 1) &nbsp;&nbsp;·&nbsp;&nbsp; CR = CI / RI &nbsp;&nbsp;(Acceptable when CR &lt; 0.10)</div>",
+            _m_title("info", VIOLET, "0 · The big picture — why AHP, and why TOPSIS after it")
+            + _m_p(
+                "Managers often set criterion weights by gut feeling, which can lead to a wrong decision. "
+                "<b>AHP</b> replaces the guess with a structured, checkable procedure, but it only produces the <b>weights</b>. "
+                "It cannot pick the best alternative by itself. <b>TOPSIS</b> then uses those weights to <b>rank</b> the companies."
+            )
+            + _m_table(
+                ["Method", "Job"],
+                [["AHP", "Calculates the criteria weights (and checks the judgments are logical)"],
+                 ["TOPSIS", "Ranks the alternatives (companies) using those weights"]],
+            ),
             unsafe_allow_html=True,
         )
 
+    # ---- 1 · Hierarchy ---------------------------------------------------
     with st.container(border=True):
+        _crit_chips = "".join(
+            f"<span class='pm-chip' style='display:inline-block;margin:2px 4px 2px 0;'>{esc(c)}</span>" for c in CRITERIA
+        )
         st.markdown(
-            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('winner_cup', ORANGE)}2 · TOPSIS — Ranking companies by distance to the ideal</div>"
-            "<p style='font-size:13px;color:#475569;line-height:1.6;margin:6px 0 8px 0;'>"
-            "TOPSIS normalizes the company performance matrix, applies the AHP weights, identifies the ideal best (A+) and ideal worst (A−) solutions, "
-            "and scores every company by its relative closeness to the ideal:</p>"
-            "<div class='formula-box'>rᵢⱼ = xᵢⱼ / √(Σ xᵢⱼ²) &nbsp;&nbsp;·&nbsp;&nbsp; vᵢⱼ = wⱼ · rᵢⱼ &nbsp;&nbsp;·&nbsp;&nbsp; Cᵢ = Sᵢ⁻ / (Sᵢ⁺ + Sᵢ⁻)</div>",
+            _m_title("checklist", VIOLET, "1 · Build the hierarchy (Decomposition)")
+            + _m_p("The problem is broken into three levels, and the order matters: Goal → Criteria → Alternatives. "
+                   "Every criterion connects to every alternative, so the lines cross between levels.")
+            + _m_table(
+                ["Level", "Contains", "In this app"],
+                [["Top", "Goal", "Choose the best shipping company"],
+                 ["Middle", "Criteria", _crit_chips],
+                 ["Bottom", "Alternatives", "The shipping companies you entered on the data page"]],
+            ),
             unsafe_allow_html=True,
         )
 
+    # ---- 2 · AHP ---------------------------------------------------------
     with st.container(border=True):
         st.markdown(
-            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('check', GREEN)}3 · Decision criteria reference</div>",
+            _m_title("sparkles", VIOLET, "2 · Analytic Hierarchy Process (AHP) — finding criterion weights")
+            + _m_p("AHP rests on four ideas: <b>Decomposition</b> (the hierarchy), <b>Pairwise comparison</b>, "
+                   "<b>Synthesis</b> (final weights that sum to 1) and the <b>Consistency Ratio</b>. In practice it runs in five steps:")
+            + _m_table(
+                ["Step", "What happens"],
+                [["1 · Hierarchy", "Goal → criteria → alternatives"],
+                 ["2 · Saaty scale", "Turn the manager's answers into numbers from 1 to 9"],
+                 ["3 · Pairwise matrix", "Compare every two criteria; fill the mirror cells automatically"],
+                 ["4 · Synthesis", "Column sum → normalization → row average = weights"],
+                 ["5 · Consistency", "Compute CR to check the answers don't contradict each other"]],
+            ),
+            unsafe_allow_html=True,
+        )
+
+        st.markdown("<div class='cmp-title' style='margin-top:10px;'>Saaty scale</div>", unsafe_allow_html=True)
+        st.markdown(
+            _m_table(
+                ["Value", "Meaning"],
+                [["1", "Equal importance"], ["3", "Moderate importance"], ["5", "Strong importance"],
+                 ["7", "Very strong importance"], ["9", "Extreme importance"],
+                 ["2, 4, 6, 8", "Intermediate values between the two neighbouring judgments"]],
+            ),
+            unsafe_allow_html=True,
+        )
+
+        st.markdown("<div class='cmp-title' style='margin-top:10px;'>Pairwise comparisons and mirror cells</div>", unsafe_allow_html=True)
+        st.markdown(
+            _m_p(
+                f"The number of questions is n(n − 1) / 2. With n = {_n_crit} criteria that is "
+                f"<b>{_n_crit} × {_n_crit - 1} ÷ 2 = {_n_pairs} comparisons</b> (3 criteria need 3, 4 need 6). "
+                "The remaining cells are filled automatically: if A compared with B is <b>x</b>, then B compared with A is <b>1/x</b> "
+                "(the <i>mirror cells</i>). The diagonal is always <b>1</b> because a criterion is equally important as itself."
+            )
+            + _m_formula("n(n − 1) / 2 &nbsp;·&nbsp; a<sub>ji</sub> = 1 / a<sub>ij</sub> &nbsp;·&nbsp; a<sub>ii</sub> = 1"),
+            unsafe_allow_html=True,
+        )
+
+        st.markdown("<div class='cmp-title' style='margin-top:6px;'>Synthesis (computing the weights)</div>", unsafe_allow_html=True)
+        st.markdown(
+            _m_p("<b>1) Column sum</b> — add each column. <b>2) Normalization</b> — divide each cell by its column sum, so every column adds to 1. "
+                 "<b>3) Weight average</b> — average each row; that average is the criterion's weight, and all weights add to 1 (100%).")
+            + _m_formula("r<sub>ij</sub> = a<sub>ij</sub> / Σ<sub>i</sub> a<sub>ij</sub> &nbsp;·&nbsp; w<sub>i</sub> = (1/n) Σ<sub>j</sub> r<sub>ij</sub> &nbsp;·&nbsp; Σ w<sub>i</sub> = 1"),
+            unsafe_allow_html=True,
+        )
+
+        st.markdown("<div class='cmp-title' style='margin-top:6px;'>Consistency Ratio (CR)</div>", unsafe_allow_html=True)
+        st.markdown(
+            _m_p("AHP also checks the judgments. Example of a contradiction: Speed is 4× more important than Cost and Cost is 2× more important than Quality, "
+                 "so Speed should be about 8× more important than Quality. If the manager says Quality beats Speed, the answers are inconsistent. "
+                 "To measure it, λmax is the average of (A·w)<sub>i</sub> / w<sub>i</sub>, then:")
+            + _m_formula("CI = (λmax − n) / (n − 1) &nbsp;&nbsp;·&nbsp;&nbsp; CR = CI / RI")
+            + _m_table(
+                ["n", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+                [["RI", "0", "0", "0.58", "0.90", "1.12", "1.24", "1.32", "1.41", "1.45", "1.49"]],
+            )
+            + _m_table(
+                ["Result", "Meaning", "Action"],
+                [["CR &lt; 0.10", "Consistent answers", "Accept the weights and continue"],
+                 ["CR ≥ 0.10", "Contradictions in the answers", "Don't rely on these weights; revise the pairwise comparisons"]],
+            ),
+            unsafe_allow_html=True,
+        )
+
+    # ---- 3 · Worked example (computed live) ------------------------------
+    with st.container(border=True):
+        _ex_names = ["Fees", "Reputation", "Location"]
+        _ex = np.array([[1, 1 / 3, 1 / 5], [3, 1, 2], [5, 1 / 2, 1]], dtype=float)
+        _ex_n = _ex.shape[0]
+        _ex_cs = _ex.sum(axis=0)
+        _ex_norm = _ex / _ex_cs
+        _ex_w = _ex_norm.mean(axis=1)
+        _ex_lmax = float(np.mean((_ex @ _ex_w) / _ex_w))
+        _ex_ci = (_ex_lmax - _ex_n) / (_ex_n - 1)
+        _ex_cr = _ex_ci / RI_TABLE[_ex_n]
+        _frac = {1 / 3: "1/3", 1 / 5: "1/5", 1 / 2: "1/2"}
+        _fmt = lambda v: _frac.get(v, f"{v:g}")
+        _ex_rows = [[f"<b>{_ex_names[i]}</b>"] + [_fmt(v) for v in _ex[i]] for i in range(_ex_n)]
+        _ex_rows.append(["<b>Column sum</b>"] + [f"{v:.3f}" for v in _ex_cs])
+        _norm_rows = [[f"<b>{_ex_names[i]}</b>"] + [f"{v:.3f}" for v in _ex_norm[i]] + [f"<b>{_ex_w[i] * 100:.1f}%</b>"] for i in range(_ex_n)]
+        _cr_ok = _ex_cr < 0.10
+        st.markdown(
+            _m_title("scale", ORANGE, "3 · Worked example — choosing a university (3 criteria)")
+            + _m_p("Answers: Reputation vs Fees = 3, Location vs Fees = 5, Reputation vs Location = 2. "
+                   "The mirror cells (1/3, 1/5, 1/2) and the diagonal of 1s are filled automatically.")
+            + "<div class='cmp-title' style='margin-top:6px;'>Pairwise matrix + column sum</div>"
+            + _m_table(["", *_ex_names], _ex_rows)
+            + "<div class='cmp-title' style='margin-top:10px;'>Normalization + weight average</div>"
+            + _m_table(["", *_ex_names, "Weight"], _norm_rows)
+            + _m_p(f"Reputation is the most important criterion ({_ex_w[1] * 100:.1f}%), then Location ({_ex_w[2] * 100:.1f}%), then Fees ({_ex_w[0] * 100:.1f}%).")
+            + "<div class='cmp-title' style='margin-top:6px;'>Consistency check</div>"
+            + _m_table(
+                ["λmax", "CI = (λmax − 3) / 2", "RI (n = 3)", "CR = CI / RI", "Verdict"],
+                [[f"{_ex_lmax:.3f}", f"{_ex_ci:.3f}", "0.58", f"<b>{_ex_cr:.3f}</b>",
+                  "Consistent" if _cr_ok else "Above 0.10 → the comparisons should be revised"]],
+            )
+            + _m_p("The lecture notes stop before calculating CR. Here it is worked out from the same matrix. "
+                   "Also note the notes mention both 7 and 2 for Reputation vs Location; this example uses 2, as in the lecture's table."),
+            unsafe_allow_html=True,
+        )
+
+    # ---- 4 · TOPSIS ------------------------------------------------------
+    with st.container(border=True):
+        st.markdown(
+            _m_title("winner_cup", ORANGE, "4 · TOPSIS — ranking companies by distance to the ideal")
+            + _m_p("TOPSIS takes the AHP weights and ranks the companies by how close each one is to the best possible solution and how far from the worst:")
+            + _m_table(
+                ["Step", "What happens", "Formula"],
+                [["1 · Normalize", "Make criteria with different units comparable", "r<sub>ij</sub> = x<sub>ij</sub> / √(Σ<sub>i</sub> x<sub>ij</sub>²)"],
+                 ["2 · Weight", "Multiply by the AHP weight", "v<sub>ij</sub> = w<sub>j</sub> · r<sub>ij</sub>"],
+                 ["3 · Ideal solutions", "A⁺ = best value per criterion, A⁻ = worst. Benefit: A⁺ is the max. Cost: A⁺ is the min.", "A⁺ = {v<sub>j</sub><sup>+</sup>}, A⁻ = {v<sub>j</sub><sup>−</sup>}"],
+                 ["4 · Distances", "Distance of each company to A⁺ and to A⁻", "S<sub>i</sub><sup>+</sup> = √Σ(v<sub>ij</sub> − v<sub>j</sub><sup>+</sup>)² &nbsp;·&nbsp; S<sub>i</sub><sup>−</sup> = √Σ(v<sub>ij</sub> − v<sub>j</sub><sup>−</sup>)²"],
+                 ["5 · Closeness", "Relative closeness to the ideal; higher is better", "C<sub>i</sub> = S<sub>i</sub><sup>−</sup> / (S<sub>i</sub><sup>+</sup> + S<sub>i</sub><sup>−</sup>)"],
+                 ["6 · Rank", "Sort companies by C<sub>i</sub> from highest to lowest", "Rank 1 = highest C<sub>i</sub>"]],
+            ),
+            unsafe_allow_html=True,
+        )
+
+    # ---- 5 · Criteria reference (unchanged) ------------------------------
+    with st.container(border=True):
+        st.markdown(
+            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('check', GREEN)}5 · Decision criteria reference</div>",
             unsafe_allow_html=True,
         )
         meta_rows = "".join(
