@@ -4946,6 +4946,18 @@ if current_page == "dashboard":
         html body .stApp:has(.st-key-dc_row1) .status-strip{margin:0 !important;top:0 !important;position:relative !important;}
         html body .stApp:has(.st-key-dc_row1) .st-key-dc_row1,
         html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2{margin-top:0 !important;margin-bottom:0 !important;}
+        /* Card spacing: the same 20px between cards, side by side and top to bottom.
+           Streamlit gives markdown blocks a -16px bottom margin, which cancelled the row gap
+           and made the rows touch, so it is reset for the dashboard cards. */
+        html body .stApp:has(.st-key-dc_row1) [data-testid="stMarkdownContainer"]:has(.dc-card),
+        html body .stApp:has(.st-key-dc_row1) [data-testid="stMarkdownContainer"]:has(.status-strip){margin-bottom:0 !important;}
+        html body .stApp:has(.st-key-dc_row1) .block-container > [data-testid="stVerticalBlock"]{gap:20px !important;}
+        html body .stApp:has(.st-key-dc_row1) .status-strip.status-strip{gap:20px !important;}
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row1 [data-testid="stHorizontalBlock"],
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 [data-testid="stHorizontalBlock"]{gap:20px !important;}
+        /* "View details" / "View analysis" sit beside the switch icon instead of under it */
+        html body .stApp .st-key-dc_wts .st-key-dash_edit_weights,
+        html body .stApp .st-key-dc_rank .st-key-dash_full_analysis{right:54px !important;}
         </style>
         """.replace("__P__", "html body .stApp:has(.st-key-dc_row1) .status-strip .status-cell"),
         unsafe_allow_html=True,
