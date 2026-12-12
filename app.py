@@ -2951,15 +2951,15 @@ with st.container(key="hero"):
         ".status-cell .stat-icon{width:34px !important;height:34px !important;}"
         ".status-cell .stat-val{font-size:20px !important;line-height:1.15 !important;}"
         "</style>"
-    ) if current_page in ("dashboard", "data", "weights") else ""
+    ) if current_page in ("dashboard", "data") else ""
     # other inner pages: compact, rounded, free-standing hero
     inner_css = ""
-    if current_page not in ("dashboard", "data", "weights"):
+    if current_page not in ("dashboard", "data"):
         inner_css = (
             "<style>.st-key-hero{padding:16px 26px 20px 26px !important;border-radius:20px !important;margin-bottom:12px;}"
             ".st-key-hero .page-title{font-size:28px !important;}</style>"
         )
-    if current_page in ("methodology", "results"):
+    if current_page in ("weights", "methodology", "results"):
         inner_css += (
             "<style>"
             ".st-key-hero{padding:14px 24px 18px 24px !important;margin-bottom:10px !important;overflow:visible !important;}"
@@ -4231,8 +4231,11 @@ elif current_page == "data":
 elif current_page == "weights":
     st.markdown(
         "<style>"
-        ".st-key-hero ~ [data-testid='stElementContainer']:has(> [data-testid='stMarkdown'] [data-testid='stMarkdownContainer'] > style:only-child),"
-        "*:has(> .st-key-hero) ~ [data-testid='stElementContainer']:has(> [data-testid='stMarkdown'] [data-testid='stMarkdownContainer'] > style:only-child){display:none !important;}"
+        "[data-testid='stElementContainer']:has(> [data-testid='stMarkdown'] [data-testid='stMarkdownContainer'] > style:only-child){display:none !important;}"
+        ".st-key-hero{padding:14px 24px 18px 24px !important;margin-bottom:10px !important;overflow:visible !important;}"
+        ".st-key-hero .page-kicker{display:inline-block !important;margin-bottom:2px !important;}"
+        ".st-key-hero .page-title{font-size:24px !important;}"
+        ".st-key-hero .page-sub{font-size:12.5px !important;margin:4px 0 0 0 !important;padding-bottom:2px !important;line-height:1.4 !important;}"
         ".st-key-ptiles [data-testid='stVerticalBlockBorderWrapper']{padding:0.45rem 0.3rem !important;border-radius:12px !important;overflow:visible !important;}"
         ".st-key-ptiles [data-testid='stVerticalBlock']{gap:0.3rem !important;}"
         ".st-key-ptiles [data-testid='stHorizontalBlock']{gap:0.35rem !important;}"
@@ -4266,196 +4269,225 @@ elif current_page == "weights":
         "[data-testid='stSlider'] [data-testid='stTickBar']{display:none !important;}"
         "[data-testid='stSlider']{padding-bottom:2px !important;margin-bottom:6px !important;min-height:0 !important;}"
         ".slider-card-header{padding:8px 12px 2px 12px !important;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock']{align-items:stretch !important;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']{align-self:stretch !important;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='stColumn'] > [data-testid='stVerticalBlock']{height:100% !important;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']:first-child > [data-testid='stVerticalBlock'] > *{flex:1 1 auto !important;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']:first-child > [data-testid='stVerticalBlock'] > [data-testid='stVerticalBlockBorderWrapper'],.st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']:first-child > [data-testid='stVerticalBlock'] > * > [data-testid='stVerticalBlockBorderWrapper']{height:100% !important;box-sizing:border-box;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']:last-child > [data-testid='stVerticalBlock'] > :last-child{flex:1 1 auto !important;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']:last-child > [data-testid='stVerticalBlock'] > [data-testid='stVerticalBlockBorderWrapper']:last-child,.st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']:last-child > [data-testid='stVerticalBlock'] > :last-child > [data-testid='stVerticalBlockBorderWrapper']{height:100% !important;box-sizing:border-box;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock']{align-items:stretch !important;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='column']{align-self:stretch !important;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='column'] > [data-testid='stVerticalBlock']{height:100% !important;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='column']:first-child > [data-testid='stVerticalBlock'] > *{flex:1 1 auto !important;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='column']:first-child > [data-testid='stVerticalBlock'] > [data-testid='stVerticalBlockBorderWrapper'],.st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='column']:first-child > [data-testid='stVerticalBlock'] > * > [data-testid='stVerticalBlockBorderWrapper']{height:100% !important;box-sizing:border-box;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='column']:last-child > [data-testid='stVerticalBlock'] > :last-child{flex:1 1 auto !important;}"
+        ".st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='column']:last-child > [data-testid='stVerticalBlock'] > [data-testid='stVerticalBlockBorderWrapper']:last-child,.st-key-wcols > [data-testid='stHorizontalBlock'] > [data-testid='column']:last-child > [data-testid='stVerticalBlock'] > :last-child > [data-testid='stVerticalBlockBorderWrapper']{height:100% !important;box-sizing:border-box;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock']{align-items:stretch !important;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']{align-self:stretch !important;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='stColumn'] > [data-testid='stVerticalBlock']{height:100% !important;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']:first-child > [data-testid='stVerticalBlock'] > *{flex:1 1 auto !important;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']:first-child > [data-testid='stVerticalBlock'] > [data-testid='stVerticalBlockBorderWrapper'],.st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']:first-child > [data-testid='stVerticalBlock'] > * > [data-testid='stVerticalBlockBorderWrapper']{height:100% !important;box-sizing:border-box;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']:last-child > [data-testid='stVerticalBlock'] > :last-child{flex:1 1 auto !important;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']:last-child > [data-testid='stVerticalBlock'] > [data-testid='stVerticalBlockBorderWrapper']:last-child,.st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='stColumn']:last-child > [data-testid='stVerticalBlock'] > :last-child > [data-testid='stVerticalBlockBorderWrapper']{height:100% !important;box-sizing:border-box;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock']{align-items:stretch !important;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='column']{align-self:stretch !important;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='column'] > [data-testid='stVerticalBlock']{height:100% !important;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='column']:first-child > [data-testid='stVerticalBlock'] > *{flex:1 1 auto !important;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='column']:first-child > [data-testid='stVerticalBlock'] > [data-testid='stVerticalBlockBorderWrapper'],.st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='column']:first-child > [data-testid='stVerticalBlock'] > * > [data-testid='stVerticalBlockBorderWrapper']{height:100% !important;box-sizing:border-box;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='column']:last-child > [data-testid='stVerticalBlock'] > :last-child{flex:1 1 auto !important;}"
+        ".st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='column']:last-child > [data-testid='stVerticalBlock'] > [data-testid='stVerticalBlockBorderWrapper']:last-child,.st-key-wcols > [data-testid='stLayoutWrapper'] > [data-testid='stHorizontalBlock'] > [data-testid='column']:last-child > [data-testid='stVerticalBlock'] > :last-child > [data-testid='stVerticalBlockBorderWrapper']{height:100% !important;box-sizing:border-box;}"
         "</style>",
         unsafe_allow_html=True,
     )
-    w_left, w_right = st.columns([1.68, 1.0], gap="medium")
-    top_idx = int(np.argmax(display_pcts))
-    slider_mode_w = st.session_state["weight_mode"] == "Sliders (100%)"
+    with st.container(key="wcols"):
+        w_left, w_right = st.columns([1.75, 1.0], gap="small")
+        top_idx = int(np.argmax(display_pcts))
+        slider_mode_w = st.session_state["weight_mode"] == "Sliders (100%)"
 
-    def pair_tile_head(i_a: int, j_b: int, v: float) -> str:
-        if abs(v - 1.0) < 1e-9:
-            lead, other, ratio = i_a, j_b, 1.0
-        elif v > 1.0:
-            lead, other, ratio = i_a, j_b, v
-        else:
-            lead, other, ratio = j_b, i_a, 1.0 / v
-        share = ratio / (ratio + 1.0) * 100.0
-        if ratio < 1.0001:
-            badge = "<span class='x eq'>Equal</span>"
-        else:
-            word = (
-                "slight" if ratio < 2.5 else "moderate" if ratio < 3.5 else "strong" if ratio < 5.5
-                else "very strong" if ratio < 7.5 else "extreme"
-            )
-            badge = f"<span class='x'>{ratio:g}× · {word}</span>"
-        return (
-            f"<div class='pt-names'><span class='w' title='{esc(CRITERIA[lead])}'>{esc(CRITERIA_SHORT[lead])}</span>"
-            f"<span class='vs'>vs</span>"
-            f"<span class='l' title='{esc(CRITERIA[other])}'>{esc(CRITERIA_SHORT[other])}</span></div>"
-            f"<div class='pt-track'><i style='width:{share:.0f}%'></i></div>"
-            f"<div class='pt-badge'>{badge}</div>"
-        )
-
-    with w_left:
-        with st.container(border=True):
-            hd_t, hd_m, hd_r = st.columns([2.0, 2.5, 0.95], vertical_alignment="center")
-            with hd_t:
-                w_title = "Your weights" if slider_mode_w else "Your judgments"
-                w_hint = (
-                    "Drag to set each share. Totals stay at 100%."
-                    if slider_mode_w else
-                    "Pick a strength for each pair."
-                )
-                st.markdown(
-                    f"<div class='ttl-wrap'><div><div class='sec-title'>{w_title}</div>"
-                    f"<div class='sec-saved'>{w_hint}</div></div></div>",
-                    unsafe_allow_html=True,
-                )
-            with hd_m:
-                with st.container(key="wmode"):
-                    t_sl, t_pw = st.columns(2, gap="small")
-                    with t_sl:
-                        if st.button(
-                            "Sliders (100%)", key="wm_sliders", use_container_width=True,
-                            type="primary" if slider_mode_w else "secondary",
-                        ) and not slider_mode_w:
-                            st.session_state["weight_mode"] = "Sliders (100%)"
-                            st.rerun()
-                    with t_pw:
-                        if st.button(
-                            "Pairwise (AHP)", key="wm_pairwise", use_container_width=True,
-                            type="secondary" if slider_mode_w else "primary",
-                        ) and slider_mode_w:
-                            st.session_state["weight_mode"] = "Pairwise (AHP)"
-                            st.rerun()
-            with hd_r:
-                if st.button("↺ Reset", key="btn_reset_weights", use_container_width=True):
-                    reset_weights_only()
-                    st.rerun()
-
-            st.markdown("<div class='hd-rule'></div>", unsafe_allow_html=True)
-            if slider_mode_w:
-                st.markdown(
-                    "<style>"
-                    "[class*='st-key-srow_']{padding:0.3rem 0.8rem 0.15rem 0.8rem !important;border-radius:12px !important;box-shadow:0 3px 10px rgba(15,23,42,0.05) !important;}"
-                    "[class*='st-key-srow_'] [data-testid='stVerticalBlock']{gap:0 !important;}"
-                    "[class*='st-key-srow_'] .slider-card-header{background:transparent !important;border:none !important;border-radius:0 !important;padding:2px 0 0 0 !important;}"
-                    "[class*='st-key-srow_'] [data-testid='stSlider']{background:transparent !important;border:none !important;padding:0 6px 0 6px !important;margin:0 !important;min-height:0 !important;}"
-                    "[class*='st-key-srow_'] [data-testid='stSlider'] > div{padding-top:0 !important;}"
-                    f".st-key-srow_{top_idx}{{border-color:#FDBA74 !important;background:linear-gradient(135deg,#FFF7ED 0%,#FFFFFF 70%) !important;}}"
-                    ".st-key-sliders [data-testid='stVerticalBlock']{gap:0.45rem !important;}"
-                    "</style>",
-                    unsafe_allow_html=True,
-                )
-                with st.container(key="sliders"):
-                    for i_s, c_name in enumerate(CRITERIA):
-                        acc_s = ORANGE if i_s == top_idx else CRITERIA_ACCENTS[i_s]
-                        ic_s = CRITERIA_ICONS[i_s]
-                        is_top_s = i_s == top_idx
-                        type_col_s = "#059669" if CRITERIA_TYPES[i_s] == "Benefit" else "#64748B"
-                        badge_s = (
-                            f"<span style='background:{ORANGE_SOFT};color:{ORANGE_DARK};border:1px solid {ORANGE_BORDER};"
-                            f"font-size:9.5px;font-weight:700;padding:1.5px 7px;border-radius:999px;margin-left:4px;'>Top priority</span>"
-                            if is_top_s else ""
-                        )
-                        with st.container(key=f"srow_{i_s}", border=True):
-                            st.markdown(
-                                f"<div class='slider-card-header'>"
-                                f"<span class='w-badge-icon' style='background:{acc_s}1A;border:1px solid {acc_s}40;'>{icon(ic_s, color=acc_s, size=12)}</span>"
-                                f"<span class='weight-row-name'>{esc(c_name)} · <span style='color:{type_col_s};font-weight:600;'>{esc(CRITERIA_TYPES[i_s])}</span></span>{badge_s}"
-                                f"<span class='weight-row-value' style='margin-left:auto;color:{ORANGE_DARK if is_top_s else '#0F172A'};background:{ORANGE_SOFT if is_top_s else '#EEF2F6'};'>{display_pcts[i_s]}%</span></div>",
-                                unsafe_allow_html=True,
-                            )
-                            st.slider(
-                                f"Relative importance for {c_name}",
-                                min_value=1,
-                                max_value=80,
-                                key=f"w_slider_{i_s}",
-                                label_visibility="collapsed",
-                            )
+        def pair_tile_head(i_a: int, j_b: int, v: float) -> str:
+            if abs(v - 1.0) < 1e-9:
+                lead, other, ratio = i_a, j_b, 1.0
+            elif v > 1.0:
+                lead, other, ratio = i_a, j_b, v
             else:
-                st.markdown(
-                    "<div class='scale-wrap'><div class='scale-bar'></div>"
-                    "<div class='scale-ticks'><span><b>1</b> Equal</span><span><b>2–3</b> Moderate</span>"
-                    "<span><b>4–5</b> Strong</span><span><b>6–7</b> Very strong</span><span><b>8–9</b> Extreme</span></div>"
-                    "<div class='scale-note'>Choose 2–9 when the first criterion leads, and 1/2–1/9 when the second leads.</div></div>",
-                    unsafe_allow_html=True,
-                )
-                with st.container(key="ptiles"):
-                    for row_idx in range(2):
-                        row_cols = st.columns(5, gap="small")
-                        for col_idx in range(5):
-                            pair_idx = row_idx * 5 + col_idx
-                            i_a, j_b = PAIRS[pair_idx]
-                            pair_key = f"pair_{i_a}_{j_b}"
-                            cur_val = pair_label_to_num(st.session_state.get(pair_key, "1"))
-                            with row_cols[col_idx]:
-                                with st.container(border=True):
-                                    st.markdown(pair_tile_head(i_a, j_b, cur_val), unsafe_allow_html=True)
-                                    st.selectbox(
-                                        f"{CRITERIA_SHORT[i_a]} vs {CRITERIA_SHORT[j_b]}",
-                                        SAATY_LABELS,
-                                        key=pair_key,
-                                        label_visibility="collapsed",
-                                    )
-
-    with w_right:
-        cr_num = float(crit_cr)
-        is_cons = cr_num < 0.10
-        order_w = [int(k) for k in np.argsort(display_pcts)[::-1]]
-        max_p = max(max(display_pcts), 1)
-        pw_rows = ""
-        for i_l in order_w:
-            p_l = display_pcts[i_l]
-            is_top_l = i_l == top_idx
-            col_l = ORANGE if is_top_l else CRITERIA_ACCENTS[i_l]
-            tag = "<span class='pw-tag'>Top priority</span>" if is_top_l else ""
-            pw_rows += (
-                f"<div class='pw-row{' top' if is_top_l else ''}'>"
-                f"<span class='pw-ic' style='background:{col_l}1A;border:1px solid {col_l}40;'>{icon(CRITERIA_ICONS[i_l], color=col_l, size=16)}</span>"
-                f"<div><div class='pw-name'>{esc(CRITERIA[i_l])}{tag}</div>"
-                f"<div class='pw-bar'><i style='width:{p_l / max_p * 100:.1f}%;background:{col_l};'></i></div></div>"
-                f"<span class='pw-pct'>{p_l}%</span></div>"
-            )
-        with st.container(border=True):
-            st.markdown(
-                "<div class='pw-head'><div class='ttl-wrap'><div><div class='sec-title'>Priority weights</div>"
-                "<div class='sec-saved'>What matters most, from your judgments</div></div></div>"
-                f"<span class='pw-total'>Total {sum(display_pcts)}%</span></div>{pw_rows}",
-                unsafe_allow_html=True,
-            )
-
-        with st.container(border=True):
-            if slider_mode_w:
-                st.markdown(
-                    "<div class='card-head-line'><div class='ttl-wrap'><div><div class='sec-title'>Consistency</div>"
-                    "<div class='sec-saved'>Only available in pairwise mode</div></div></div></div>"
-                    "<div style='background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:10px 14px;margin:8px 0 8px 0;"
-                    "font-size:12.5px;color:#0C4A6E;line-height:1.45;'>"
-                    "<b>Sliders always sum to 100%</b>, so there is nothing to check. To test whether your judgments agree "
-                    "with each other, use the <b>Pairwise (AHP)</b> tab above.</div>",
-                    unsafe_allow_html=True,
-                )
+                lead, other, ratio = j_b, i_a, 1.0 / v
+            share = ratio / (ratio + 1.0) * 100.0
+            if ratio < 1.0001:
+                badge = "<span class='x eq'>Equal</span>"
             else:
-                mk_left = min(cr_num / 0.20, 1.0) * 100.0
-                mk_col = "#059669" if is_cons else "#EA580C"
-                head_txt = "Judgments are consistent" if is_cons else "Judgments contradict each other"
-                sub_txt = (
-                    "Your weights are reliable. No changes needed."
-                    if is_cons else
-                    "Adjust pairs until the ratio drops below 0.10."
+                word = (
+                    "slight" if ratio < 2.5 else "moderate" if ratio < 3.5 else "strong" if ratio < 5.5
+                    else "very strong" if ratio < 7.5 else "extreme"
                 )
+                badge = f"<span class='x'>{ratio:g}× · {word}</span>"
+            return (
+                f"<div class='pt-names'><span class='w' title='{esc(CRITERIA[lead])}'>{esc(CRITERIA_SHORT[lead])}</span>"
+                f"<span class='vs'>vs</span>"
+                f"<span class='l' title='{esc(CRITERIA[other])}'>{esc(CRITERIA_SHORT[other])}</span></div>"
+                f"<div class='pt-track'><i style='width:{share:.0f}%'></i></div>"
+                f"<div class='pt-badge'>{badge}</div>"
+            )
+
+        with w_left:
+            with st.container(border=True):
+                hd_t, hd_m, hd_r = st.columns([2.0, 2.5, 0.95], vertical_alignment="center")
+                with hd_t:
+                    w_title = "Your weights" if slider_mode_w else "Your judgments"
+                    w_hint = (
+                        "Drag to set each share. Totals stay at 100%."
+                        if slider_mode_w else
+                        "Pick a strength for each pair."
+                    )
+                    st.markdown(
+                        f"<div class='ttl-wrap'><div><div class='sec-title'>{w_title}</div>"
+                        f"<div class='sec-saved'>{w_hint}</div></div></div>",
+                        unsafe_allow_html=True,
+                    )
+                with hd_m:
+                    with st.container(key="wmode"):
+                        t_sl, t_pw = st.columns(2, gap="small")
+                        with t_sl:
+                            if st.button(
+                                "Sliders (100%)", key="wm_sliders", use_container_width=True,
+                                type="primary" if slider_mode_w else "secondary",
+                            ) and not slider_mode_w:
+                                st.session_state["weight_mode"] = "Sliders (100%)"
+                                st.rerun()
+                        with t_pw:
+                            if st.button(
+                                "Pairwise (AHP)", key="wm_pairwise", use_container_width=True,
+                                type="secondary" if slider_mode_w else "primary",
+                            ) and slider_mode_w:
+                                st.session_state["weight_mode"] = "Pairwise (AHP)"
+                                st.rerun()
+                with hd_r:
+                    if st.button("↺ Reset", key="btn_reset_weights", use_container_width=True):
+                        reset_weights_only()
+                        st.rerun()
+
+                st.markdown("<div class='hd-rule'></div>", unsafe_allow_html=True)
+                if slider_mode_w:
+                    st.markdown(
+                        "<style>"
+                        "[class*='st-key-srow_']{padding:0.3rem 0.8rem 0.15rem 0.8rem !important;border-radius:12px !important;box-shadow:0 3px 10px rgba(15,23,42,0.05) !important;}"
+                        "[class*='st-key-srow_'] [data-testid='stVerticalBlock']{gap:0 !important;}"
+                        "[class*='st-key-srow_'] .slider-card-header{background:transparent !important;border:none !important;border-radius:0 !important;padding:2px 0 0 0 !important;}"
+                        "[class*='st-key-srow_'] [data-testid='stSlider']{background:transparent !important;border:none !important;padding:0 6px 0 6px !important;margin:0 !important;min-height:0 !important;}"
+                        "[class*='st-key-srow_'] [data-testid='stSlider'] > div{padding-top:0 !important;}"
+                        f".st-key-srow_{top_idx}{{border-color:#FDBA74 !important;background:linear-gradient(135deg,#FFF7ED 0%,#FFFFFF 70%) !important;}}"
+                        ".st-key-sliders [data-testid='stVerticalBlock']{gap:0.45rem !important;}"
+                        "</style>",
+                        unsafe_allow_html=True,
+                    )
+                    with st.container(key="sliders"):
+                        for i_s, c_name in enumerate(CRITERIA):
+                            acc_s = ORANGE if i_s == top_idx else CRITERIA_ACCENTS[i_s]
+                            ic_s = CRITERIA_ICONS[i_s]
+                            is_top_s = i_s == top_idx
+                            type_col_s = "#059669" if CRITERIA_TYPES[i_s] == "Benefit" else "#64748B"
+                            badge_s = (
+                                f"<span style='background:{ORANGE_SOFT};color:{ORANGE_DARK};border:1px solid {ORANGE_BORDER};"
+                                f"font-size:9.5px;font-weight:700;padding:1.5px 7px;border-radius:999px;margin-left:4px;'>Top priority</span>"
+                                if is_top_s else ""
+                            )
+                            with st.container(key=f"srow_{i_s}", border=True):
+                                st.markdown(
+                                    f"<div class='slider-card-header'>"
+                                    f"<span class='w-badge-icon' style='background:{acc_s}1A;border:1px solid {acc_s}40;'>{icon(ic_s, color=acc_s, size=12)}</span>"
+                                    f"<span class='weight-row-name'>{esc(c_name)} · <span style='color:{type_col_s};font-weight:600;'>{esc(CRITERIA_TYPES[i_s])}</span></span>{badge_s}"
+                                    f"<span class='weight-row-value' style='margin-left:auto;color:{ORANGE_DARK if is_top_s else '#0F172A'};background:{ORANGE_SOFT if is_top_s else '#EEF2F6'};'>{display_pcts[i_s]}%</span></div>",
+                                    unsafe_allow_html=True,
+                                )
+                                st.slider(
+                                    f"Relative importance for {c_name}",
+                                    min_value=1,
+                                    max_value=80,
+                                    key=f"w_slider_{i_s}",
+                                    label_visibility="collapsed",
+                                )
+                else:
+                    st.markdown(
+                        "<div class='scale-wrap'><div class='scale-bar'></div>"
+                        "<div class='scale-ticks'><span><b>1</b> Equal</span><span><b>2–3</b> Moderate</span>"
+                        "<span><b>4–5</b> Strong</span><span><b>6–7</b> Very strong</span><span><b>8–9</b> Extreme</span></div>"
+                        "<div class='scale-note'>Choose 2–9 when the first criterion leads, and 1/2–1/9 when the second leads.</div></div>",
+                        unsafe_allow_html=True,
+                    )
+                    with st.container(key="ptiles"):
+                        for row_idx in range(2):
+                            row_cols = st.columns(5, gap="small")
+                            for col_idx in range(5):
+                                pair_idx = row_idx * 5 + col_idx
+                                i_a, j_b = PAIRS[pair_idx]
+                                pair_key = f"pair_{i_a}_{j_b}"
+                                cur_val = pair_label_to_num(st.session_state.get(pair_key, "1"))
+                                with row_cols[col_idx]:
+                                    with st.container(border=True):
+                                        st.markdown(pair_tile_head(i_a, j_b, cur_val), unsafe_allow_html=True)
+                                        st.selectbox(
+                                            f"{CRITERIA_SHORT[i_a]} vs {CRITERIA_SHORT[j_b]}",
+                                            SAATY_LABELS,
+                                            key=pair_key,
+                                            label_visibility="collapsed",
+                                        )
+
+        with w_right:
+            cr_num = float(crit_cr)
+            is_cons = cr_num < 0.10
+            order_w = [int(k) for k in np.argsort(display_pcts)[::-1]]
+            max_p = max(max(display_pcts), 1)
+            pw_rows = ""
+            for i_l in order_w:
+                p_l = display_pcts[i_l]
+                is_top_l = i_l == top_idx
+                col_l = ORANGE if is_top_l else CRITERIA_ACCENTS[i_l]
+                tag = "<span class='pw-tag'>Top priority</span>" if is_top_l else ""
+                pw_rows += (
+                    f"<div class='pw-row{' top' if is_top_l else ''}'>"
+                    f"<span class='pw-ic' style='background:{col_l}1A;border:1px solid {col_l}40;'>{icon(CRITERIA_ICONS[i_l], color=col_l, size=16)}</span>"
+                    f"<div><div class='pw-name'>{esc(CRITERIA[i_l])}{tag}</div>"
+                    f"<div class='pw-bar'><i style='width:{p_l / max_p * 100:.1f}%;background:{col_l};'></i></div></div>"
+                    f"<span class='pw-pct'>{p_l}%</span></div>"
+                )
+            with st.container(border=True):
                 st.markdown(
-                    "<div class='card-head-line'><div class='ttl-wrap'><div><div class='sec-title'>Consistency</div>"
-                    "<div class='sec-saved'>Do your judgments agree with each other?</div></div></div></div>"
-                    f"<div class='cg'><span class='lim'></span><span class='mk' style='left:{mk_left:.1f}%;color:{mk_col};'>{cr_num:.3f}"
-                    f"<em style='background:{mk_col};'></em></span></div>"
-                    "<div class='cg-scale'><span>0</span><span>Limit 0.10</span><span>0.20</span></div>"
-                    f"<div class='cg-ok{'' if is_cons else ' warn'}'><div class='tick'>{'✓' if is_cons else '!'}</div>"
-                    f"<div><b>{head_txt}</b><span>{sub_txt}</span></div></div>",
+                    "<div class='pw-head'><div class='ttl-wrap'><div><div class='sec-title'>Priority weights</div>"
+                    "<div class='sec-saved'>What matters most, from your judgments</div></div></div>"
+                    f"<span class='pw-total'>Total {sum(display_pcts)}%</span></div>{pw_rows}",
                     unsafe_allow_html=True,
                 )
+
+            with st.container(border=True):
+                if slider_mode_w:
+                    st.markdown(
+                        "<div class='card-head-line'><div class='ttl-wrap'><div><div class='sec-title'>Consistency</div>"
+                        "<div class='sec-saved'>Only available in pairwise mode</div></div></div></div>"
+                        "<div style='background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:10px 14px;margin:8px 0 8px 0;"
+                        "font-size:12.5px;color:#0C4A6E;line-height:1.45;'>"
+                        "<b>Sliders always sum to 100%</b>, so there is nothing to check. To test whether your judgments agree "
+                        "with each other, use the <b>Pairwise (AHP)</b> tab above.</div>",
+                        unsafe_allow_html=True,
+                    )
+                else:
+                    mk_left = min(cr_num / 0.20, 1.0) * 100.0
+                    mk_col = "#059669" if is_cons else "#EA580C"
+                    head_txt = "Judgments are consistent" if is_cons else "Judgments contradict each other"
+                    sub_txt = (
+                        "Your weights are reliable. No changes needed."
+                        if is_cons else
+                        "Adjust pairs until the ratio drops below 0.10."
+                    )
+                    st.markdown(
+                        "<div class='card-head-line'><div class='ttl-wrap'><div><div class='sec-title'>Consistency</div>"
+                        "<div class='sec-saved'>Do your judgments agree with each other?</div></div></div></div>"
+                        f"<div class='cg'><span class='lim'></span><span class='mk' style='left:{mk_left:.1f}%;color:{mk_col};'>{cr_num:.3f}"
+                        f"<em style='background:{mk_col};'></em></span></div>"
+                        "<div class='cg-scale'><span>0</span><span>Limit 0.10</span><span>0.20</span></div>"
+                        f"<div class='cg-ok{'' if is_cons else ' warn'}'><div class='tick'>{'✓' if is_cons else '!'}</div>"
+                        f"<div><b>{head_txt}</b><span>{sub_txt}</span></div></div>",
+                        unsafe_allow_html=True,
+                    )
 
     if not slider_mode_w:
         cr_now = float(crit_cr)
@@ -4801,9 +4833,52 @@ elif current_page == "methodology":
             unsafe_allow_html=True,
         )
 
+# =====================================================================
+# UNIFIED HERO: the Weights page uses the same header as "Decision overview"
+# (ship picture, dark-purple fade, white text, same size). Kept at the end
+# of the script so it overrides the per-page hero tweaks above.
+# =====================================================================
+if current_page == "weights":
+    st.markdown(
+        """
+        <style>
+        __TOP__
+        .stApp .st-key-hero{
+          background-image:url("__HERO__") !important;
+          position:relative !important;overflow:hidden !important;border:0 !important;border-radius:18px !important;
+          box-shadow:0 4px 18px rgba(80,60,160,.06) !important;
+          min-height:180px !important;height:auto !important;padding:24px 36px !important;
+          margin-top:0 !important;margin-bottom:12px !important;
+        }
+        .stApp .st-key-hero::before{
+          content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+          background:linear-gradient(90deg,rgba(64,36,120,.92) 0%,rgba(64,36,120,.78) 42%,rgba(64,36,120,0) 72%);
+        }
+        .stApp .st-key-hero .page-head{position:relative !important;z-index:1 !important;min-height:0 !important;align-items:flex-start !important;}
+        .stApp .st-key-hero .page-title{font-size:46px !important;font-weight:850 !important;color:#FFFFFF !important;
+          font-family:'Plus Jakarta Sans',sans-serif !important;margin:0 0 5px 0 !important;}
+        .stApp .st-key-hero .page-sub{font-size:16px !important;color:#FFFFFF !important;max-width:60% !important;
+          display:-webkit-box !important;-webkit-box-orient:vertical !important;-webkit-line-clamp:2 !important;overflow:hidden !important;
+          margin:0 !important;padding-bottom:2px !important;line-height:1.48 !important;}
+        .stApp .st-key-hero .page-kicker{font-size:13px !important;padding:6px 16px !important;margin-bottom:5px !important;
+          color:#FFFFFF !important;border:1px solid rgba(255,255,255,.7) !important;background:rgba(255,255,255,.14) !important;
+          border-radius:999px !important;}
+        .stApp .st-key-hero .hero-title-row{margin:0 !important;}
+        .stApp .st-key-hero .last-run{display:none !important;}
+        .stApp .st-key-hero{background-color:#F4F0FF !important;background-size:cover !important;
+          background-position:center 85% !important;background-repeat:no-repeat !important;}
+        </style>
+        """.replace("__HERO__", hero_bg_uri).replace(
+            "__TOP__",
+            ".block-container{padding-top:0.15rem !important;margin-top:-1.45rem !important;}"
+            if current_page in ("dashboard", "data") else "",
+        ),
+        unsafe_allow_html=True,
+    )
+
 # White hero text (same dark-purple fade as "Decision overview") on the remaining pages;
 # their sizes and spacing stay as they were.
-if current_page in ("data", "weights", "results", "methodology"):
+if current_page in ("data", "results", "methodology"):
     st.markdown(
         """
         <style>
@@ -4824,13 +4899,34 @@ if current_page in ("data", "weights", "results", "methodology"):
 # ALL OTHER PAGES: use the same top spacing as "Decision overview" (the dashboard
 # keeps its own rule above). Applies on wide screens only.
 # =====================================================================
-if current_page in ("data", "weights", "results", "methodology"):
+if current_page in ("data", "results", "methodology"):
     st.markdown(
         """
         <style>
         .block-container {
           padding-top: 0.15rem !important;
           margin-top: -1.45rem !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+# WEIGHTS: keep the spacing that already matched "Decision overview" on wide screens.
+if current_page == "weights":
+    st.markdown(
+        """
+        <style>
+        /* Ship picture in the Weights header: moved down a bit (lower % = lower image). */
+        /* Ship picture: back to the previous position. */
+        .stApp .st-key-hero { background-position: center 62% !important; }
+        /* The big card and everything under it: moved down a little. */
+        html body .stApp .block-container { margin-top: -1.3rem !important; }
+        @media (min-width: 1100px) {
+          .block-container {
+            padding-top: 0rem !important;
+            margin-top: -1.45rem !important;
+          }
         }
         </style>
         """,
