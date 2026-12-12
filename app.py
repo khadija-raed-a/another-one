@@ -4760,6 +4760,34 @@ elif current_page == "results":
 
 
 
+# Results-page decision snapshot and ranking export (retained from app(3).py).
+# Keep this secondary action below the ranking details so it does not change the
+# main dashboard layout or the no-scroll overview page.
+if current_page == "results":
+    exp_l, exp_r = st.columns([5.0, 1.0], vertical_alignment="center")
+    with exp_l:
+        st.caption(
+            f"Decision snapshot for **{esc(st.session_state['org_name'])}** · "
+            f"Weights: {', '.join(f'{label} {pct}%' for label, pct in zip(CRITERIA_SHORT, display_pcts))}"
+        )
+    with exp_r:
+        _export_cols = [
+            col for col in ["Display_Rank", "Company", "AHP_Score", "AHP_Rank", "TOPSIS_Score", "TOPSIS_Rank"]
+            if col in ranked_df.columns
+        ]
+        _export_df = ranked_df[_export_cols].copy()
+        st.download_button(
+            "Export CSV",
+            icon=":material/download:",
+            data=_export_df.to_csv(index=False).encode("utf-8-sig"),
+            file_name=f"shipping_ranking_{datetime.now().strftime('%Y%m%d')}.csv",
+            mime="text/csv",
+            use_container_width=True,
+            key="btn_download_ranking_csv",
+        )
+
+
+
 # =====================================================================
 # VIEW 5: METHODOLOGY (STEP-BY-STEP EXPLANATION & FORMULAS)
 # =====================================================================
@@ -5142,3 +5170,10 @@ if current_page in ("data", "weights", "results", "methodology"):
         """,
         unsafe_allow_html=True,
     )
+
+# Keep the zero-height helper iframe out of Streamlit's vertical layout flow.
+st.markdown(
+    "<style>[data-testid='stElementContainer']:has(iframe[height='0']),"
+    ".element-container:has(iframe[height='0']){position:absolute !important;width:0 !important;height:0 !important;overflow:hidden !important;margin:0 !important;}</style>",
+    unsafe_allow_html=True,
+)
