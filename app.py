@@ -4539,6 +4539,16 @@ elif current_page == "weights":
 # VIEW 4: RESULTS & RANKING
 # =====================================================================
 elif current_page == "results":
+    # Hide the style-only blocks under the header: each one is invisible but still adds a row gap,
+    # which pushed the content much further down than on the other pages.
+    st.markdown(
+        "<style>"
+        ".st-key-hero ~ [data-testid='stElementContainer']:has(> [data-testid='stMarkdown'] [data-testid='stMarkdownContainer'] > style:only-child),"
+        "*:has(> .st-key-hero) ~ [data-testid='stElementContainer']:has(> [data-testid='stMarkdown'] [data-testid='stMarkdownContainer'] > style:only-child){display:none !important;}"
+        "html body .stApp .why-card{margin-top:0 !important;}"
+        "</style>",
+        unsafe_allow_html=True,
+    )
     # Why the winner won: a short, styled explanation card
     _names_arr = active_df["Company"].astype(str).values
     try:
