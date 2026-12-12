@@ -4977,10 +4977,10 @@ if current_page == "dashboard":
         html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins .dc-ins:nth-of-type(4){background:linear-gradient(90deg,rgba(209,250,229,.96),rgba(255,255,255,.78)) !important;
           border:1px solid rgba(255,255,255,.9) !important;border-left:5px solid #0D9488 !important;box-shadow:0 6px 16px #0D948833 !important;}
         html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins .dc-ins:nth-of-type(4) i{background:linear-gradient(135deg,#0D9488,#34D399) !important;color:#fff !important;box-shadow:0 3px 8px #0D948866 !important;}
-        /* Key insights: same orange border and glow as the Recommended Supplier card */
+        /* Key insights: same soft border as Criteria weights and Final ranking */
         html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins{
-          border:1.5px solid #F2B45A !important;border-radius:18px !important;
-          box-shadow:0 10px 24px rgba(245,158,11,.16) !important;
+          border:1px solid #EEEAF5 !important;border-radius:16px !important;
+          box-shadow:0 5px 18px rgba(60,40,140,.06) !important;
         }
         </style>
         """.replace("__P__", "html body .stApp:has(.st-key-dc_row1) .status-strip .status-cell"),
