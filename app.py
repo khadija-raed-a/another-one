@@ -4766,29 +4766,133 @@ elif current_page == "results":
 # VIEW 5: METHODOLOGY (STEP-BY-STEP EXPLANATION & FORMULAS)
 # =====================================================================
 elif current_page == "methodology":
+    st.markdown(
+        """
+        <div class="cmp-title" style="font-size:20px;margin-bottom:6px;">How the decision model works</div>
+        <p style="color:#64748b;font-size:13px;margin-top:0;line-height:1.6;">
+        This decision-support system combines AHP to determine criterion importance with TOPSIS to rank the available shipping companies.
+        The ranking is based on the performance data and the pairwise-comparison judgments currently entered in the app.
+        </p>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # 1. Decision structure
     with st.container(border=True):
         st.markdown(
-            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('sparkles', VIOLET)}1 · Analytic Hierarchy Process (AHP) — Finding criterion weights</div>"
-            "<p style='font-size:13px;color:#475569;line-height:1.6;margin:6px 0 8px 0;'>"
-            "Instead of guessing percentages directly, AHP compares criteria in pairs on the 1–9 Saaty scale and computes the principal eigenvector weights. "
-            "It then verifies logical consistency using the Consistency Ratio (CR):</p>"
-            "<div class='formula-box'>CI = (λmax − n) / (n − 1) &nbsp;&nbsp;·&nbsp;&nbsp; CR = CI / RI &nbsp;&nbsp;(Acceptable when CR &lt; 0.10)</div>",
+            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('target', VIOLET)}1 · Decision problem and hierarchy</div>",
             unsafe_allow_html=True,
         )
+        st.markdown("**Goal**")
+        st.info("Identify the most suitable shipping company based on the selected operational and service criteria.")
+        h1, h2, h3 = st.columns(3)
+        with h1:
+            st.markdown("**Level 1 — Goal**")
+            st.caption("Select the best-performing shipping company.")
+        with h2:
+            st.markdown("**Level 2 — Criteria**")
+            st.caption("Five criteria are evaluated: shipping cost, delivery time, returns and damage, geographic coverage, and COD settlement.")
+        with h3:
+            st.markdown("**Level 3 — Alternatives**")
+            st.caption("The shipping companies listed in the app's comparison dataset.")
 
+    # 2. AHP
     with st.container(border=True):
         st.markdown(
-            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('winner_cup', ORANGE)}2 · TOPSIS — Ranking companies by distance to the ideal</div>"
-            "<p style='font-size:13px;color:#475569;line-height:1.6;margin:6px 0 8px 0;'>"
-            "TOPSIS normalizes the company performance matrix, applies the AHP weights, identifies the ideal best (A+) and ideal worst (A−) solutions, "
-            "and scores every company by its relative closeness to the ideal:</p>"
-            "<div class='formula-box'>rᵢⱼ = xᵢⱼ / √(Σ xᵢⱼ²) &nbsp;&nbsp;·&nbsp;&nbsp; vᵢⱼ = wⱼ · rᵢⱼ &nbsp;&nbsp;·&nbsp;&nbsp; Cᵢ = Sᵢ⁻ / (Sᵢ⁺ + Sᵢ⁻)</div>",
+            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('scale', ORANGE)}2 · AHP — determining criterion weights</div>",
             unsafe_allow_html=True,
         )
+        st.markdown(
+            "AHP (Analytic Hierarchy Process) translates pairwise judgments into relative criterion weights. "
+            "Each criterion is compared with every other criterion using the Saaty importance scale. "
+            "For five criteria, the matrix contains 25 cells, including five diagonal values and ten unique pairwise judgments. "
+            "The reciprocal cell records the inverse comparison."
+        )
+        saaty_df = pd.DataFrame([
+            ("1", "Equal importance"),
+            ("3", "Moderate importance"),
+            ("5", "Strong importance"),
+            ("7", "Very strong importance"),
+            ("9", "Extreme importance"),
+            ("2, 4, 6, 8", "Intermediate values"),
+            ("1/2 to 1/9", "The reverse comparison (less important)")
+        ], columns=["Value", "Interpretation"])
+        st.dataframe(saaty_df, use_container_width=True, hide_index=True)
+        st.markdown("**Weight calculation**")
+        st.markdown(
+            "The pairwise-comparison matrix is processed to obtain a normalized priority weight for each criterion. "
+            "Weights are then used by TOPSIS and sum to 1 (or 100%)."
+        )
+        st.markdown(
+            "<div class='formula-box'>CI = (λmax − n) / (n − 1) &nbsp; · &nbsp; CR = CI / RI</div>",
+            unsafe_allow_html=True,
+        )
+        st.caption(
+            "Consistency Ratio (CR) checks whether the pairwise judgments are reasonably coherent. "
+            "A CR below 0.10 is commonly treated as an acceptable consistency level. "
+            "RI is the Random Index for the matrix size."
+        )
+        if HAS_SRC_ALGORITHMS:
+            st.caption(
+                "The app is currently using the calculation functions imported from src.algorithms. "
+                "The exact weight-synthesis implementation is defined in that module."
+            )
+        else:
+            st.caption(
+                "Current fallback implementation: each matrix column is normalized, the normalized rows are averaged, "
+                "and the resulting priority vector is normalized to sum to 1."
+            )
 
+    # 3. TOPSIS
     with st.container(border=True):
         st.markdown(
-            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('check', GREEN)}3 · Decision criteria reference</div>",
+            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('trophy', ORANGE)}3 · TOPSIS — ranking the companies</div>",
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            "TOPSIS (Technique for Order Preference by Similarity to Ideal Solution) evaluates each company against an ideal best "
+            "and an ideal worst performance profile. The process follows these stages:"
+        )
+        steps = [
+            ("1. Build the decision matrix", "Rows represent shipping companies and columns represent the five criteria."),
+            ("2. Normalize the values", "Each criterion column is divided by its vector length so that criteria measured in different units can be compared."),
+            ("3. Apply AHP weights", "Each normalized value is multiplied by the corresponding criterion weight."),
+            ("4. Identify ideal solutions", "For benefit criteria, the maximum is ideal and the minimum is anti-ideal. For cost criteria, the minimum is ideal and the maximum is anti-ideal."),
+            ("5. Calculate distances", "For every company, calculate its Euclidean distance from the ideal best (S+) and ideal worst (S−)."),
+            ("6. Calculate the closeness score", "A higher closeness score means the company is closer to the ideal solution and receives a better rank.")
+        ]
+        for heading, detail in steps:
+            st.markdown(f"**{heading}**  ")
+            st.write(detail)
+        st.markdown(
+            "<div class='formula-box'>rᵢⱼ = xᵢⱼ / √(Σᵢ xᵢⱼ²) &nbsp; · &nbsp; vᵢⱼ = wⱼ × rᵢⱼ<br>"
+            "Cᵢ = Sᵢ⁻ / (Sᵢ⁺ + Sᵢ⁻)</div>",
+            unsafe_allow_html=True,
+        )
+        st.caption("Cᵢ is the relative-closeness score. Scores are used to order the alternatives from highest to lowest.")
+
+    # 4. Combined process
+    with st.container(border=True):
+        st.markdown(
+            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('workflow', GREEN)}4 · How AHP and TOPSIS work together</div>",
+            unsafe_allow_html=True,
+        )
+        flow_cols = st.columns(4)
+        flow_items = [
+            ("Pairwise judgments", "Set the relative importance of the criteria."),
+            ("AHP weights", "Convert judgments into criterion weights and check consistency."),
+            ("TOPSIS scoring", "Evaluate company data against the weighted ideal solutions."),
+            ("Final ranking", "Compare closeness scores to identify the strongest alternative.")
+        ]
+        for col, (heading, detail) in zip(flow_cols, flow_items):
+            with col:
+                st.markdown(f"**{heading}**")
+                st.caption(detail)
+
+    # 5. Criteria reference
+    with st.container(border=True):
+        st.markdown(
+            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('list-checks', GREEN)}5 · Decision criteria reference</div>",
             unsafe_allow_html=True,
         )
         meta_rows = "".join(
@@ -4796,12 +4900,26 @@ elif current_page == "methodology":
             f"<td>{'Benefit (↑ higher is better)' if CRITERIA_TYPES[k] == 'Benefit' else 'Cost (↓ lower is better)'}</td>"
             f"<td>{esc(CRITERIA_UNITS[k])}</td>"
             f"<td style='text-align:right;font-weight:700;color:#EA580C;'>{display_pcts[k]}%</td></tr>"
-            for k in range(5)
+            for k in range(len(CRITERIA))
         )
         st.markdown(
-            f"<table class='res-table'><thead><tr><th>Criterion</th><th>Optimization</th><th>Measurement</th><th style='text-align:right;'>Active weight</th></tr></thead>"
+            "<table class='res-table'><thead><tr><th>Criterion</th><th>Optimization</th><th>Measurement</th>"
+            "<th style='text-align:right;'>Active weight</th></tr></thead>"
             f"<tbody>{meta_rows}</tbody></table>",
             unsafe_allow_html=True,
+        )
+        st.caption("Active weights reflect the current settings in the app and may change when the user updates the AHP judgments or weight controls.")
+
+    # 6. Interpretation and limitations
+    with st.container(border=True):
+        st.markdown(
+            """
+            - The result depends on the company data currently loaded and the criterion weights currently selected.
+            - Cost criteria are treated as better when their values are lower; geographic coverage is treated as better when its value is higher.
+            - A ranking is a decision-support result, not a guarantee of future delivery performance.
+            - Missing, outdated, inconsistent, or differently measured input data can affect the scores and final order.
+            - Decision-makers should review the underlying data and the pairwise judgments before acting on the ranking.
+            """
         )
 
 # =====================================================================
