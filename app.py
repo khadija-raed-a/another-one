@@ -4617,6 +4617,8 @@ elif current_page == "results":
         "<style>"
         "html body .stApp .st-key-winrow .rec-banner,html body .stApp .st-key-winrow .why-card{"
         "min-height:150px !important;margin:0 !important;box-sizing:border-box !important;}"
+        "html body .stApp .st-key-winrow .why-card{background:linear-gradient(180deg,#FFFBF2 0%,#FFF0D2 100%) !important;"
+        "border:1.5px solid #F2B45A !important;box-shadow:0 10px 24px rgba(245,158,11,.16) !important;}"
         "html body .stApp .st-key-winrow [data-testid='stMarkdownContainer']{margin-bottom:0 !important;}"
         "</style>",
         unsafe_allow_html=True,
