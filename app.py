@@ -2432,9 +2432,7 @@ section[data-testid="stSidebar"],
         .st-key-hero .page-head { position: relative !important; z-index: 1 !important; }
         .st-key-hero .page-title, .st-key-hero .page-sub { color: #FFFFFF !important; }
         .st-key-hero .page-kicker { color: #FFFFFF !important; border-color: rgba(255,255,255,.7) !important; background: rgba(255,255,255,.14) !important; }
-        @media (min-width: 1100px) and (max-width: 1599px) {
-          .stApp { zoom: 0.85; }
-        }
+        /* Removed the 85% app-wide zoom: it was shrinking the main pages and sidebar. */
 </style>
 
 """,
@@ -5047,10 +5045,6 @@ if current_page in ("data", "weights", "results", "methodology"):
         """
         <style>
         /* Consistent readable body copy and headings on secondary pages. */
-        /* Slightly enlarge the full content canvas without affecting the dashboard. */
-        .stApp .block-container {
-          zoom: 1.06;
-        }
         .stApp .block-container [data-testid="stMarkdownContainer"] p,
         .stApp .block-container [data-testid="stMarkdownContainer"] li {
           font-size: 15px !important;
@@ -5090,20 +5084,6 @@ if current_page in ("data", "weights", "results", "methodology"):
         .stApp .block-container button,
         .stApp .block-container [role="tab"] {
           font-size: 14px !important;
-        }
-        .stApp .block-container [data-testid="stSelectbox"],
-        .stApp .block-container [data-testid="stTextInput"],
-        .stApp .block-container [data-testid="stNumberInput"],
-        .stApp .block-container [data-testid="stSlider"],
-        .stApp .block-container [data-testid="stRadio"],
-        .stApp .block-container [data-testid="stCheckbox"] {
-          font-size: 14px !important;
-        }
-        .stApp .block-container .formula-box,
-        .stApp .block-container .method-card,
-        .stApp .block-container .info-card {
-          font-size: 14px !important;
-          line-height: 1.55 !important;
         }
 
         /* Keep the shared hero title and subtitle at dashboard scale. */
