@@ -4943,7 +4943,7 @@ if current_page == "dashboard":
         html body .stApp:has(.st-key-dc_row1) .st-key-hero ~ [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] [data-testid="stMarkdownContainer"] > style:only-child),
         html body .stApp:has(.st-key-dc_row1) *:has(> .st-key-hero) ~ [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] [data-testid="stMarkdownContainer"] > style:only-child){display:none !important;}
         html body .stApp:has(.st-key-dc_row1) .st-key-hero{margin-bottom:0 !important;}
-        html body .stApp:has(.st-key-dc_row1) .status-strip{margin:0 !important;}
+        html body .stApp:has(.st-key-dc_row1) .status-strip{margin:0 !important;top:0 !important;position:relative !important;}
         html body .stApp:has(.st-key-dc_row1) .st-key-dc_row1,
         html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2{margin-top:0 !important;margin-bottom:0 !important;}
         </style>
