@@ -4623,7 +4623,26 @@ elif current_page == "results":
         "</style>",
         unsafe_allow_html=True,
     )
-    col_rec, col_why = st.container(key="winrow").columns([2, 1], gap="medium")
+    # Bigger text on the left card, identical height for both, and a narrower space between them
+    st.markdown(
+        "<style>"
+        "html body .stApp .st-key-winrow [data-testid='stHorizontalBlock']{gap:12px !important;}"
+        "@media (min-width: 900px){"
+        "html body .stApp .st-key-winrow .rec-banner,html body .stApp .st-key-winrow .why-card{"
+        "height:150px !important;min-height:150px !important;max-height:150px !important;}}"
+        "html body .stApp .st-key-winrow .why-card{padding:12px 18px !important;}"
+        "html body .stApp .st-key-winrow .why-name{font-size:20px !important;margin:1px 0 6px 0 !important;}"
+        "html body .stApp .st-key-winrow .why-chips{gap:6px !important;}"
+        "html body .stApp .st-key-winrow .rb-kicker{font-size:13px !important;}"
+        "html body .stApp .st-key-winrow .rb-title{font-size:24px !important;margin:3px 0 !important;}"
+        "html body .stApp .st-key-winrow .rb-sub{font-size:15px !important;line-height:1.45 !important;}"
+        "html body .stApp .st-key-winrow .rb-score{font-size:34px !important;}"
+        "html body .stApp .st-key-winrow .rb-score span{font-size:15px !important;}"
+        "html body .stApp .st-key-winrow .rb-score + div{font-size:12.5px !important;margin-top:4px;}"
+        "</style>",
+        unsafe_allow_html=True,
+    )
+    col_rec, col_why = st.container(key="winrow").columns([2.25, 1], gap="small")
     col_why.markdown(why_html, unsafe_allow_html=True)
     col_rec.markdown(
         f"<div class='rec-banner'>"
