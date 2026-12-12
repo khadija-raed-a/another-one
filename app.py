@@ -4156,8 +4156,6 @@ elif current_page == "data":
                     key="btn_dashboard_pdf",
                     use_container_width=True,
                 )
-            elif _pdf_dl is None:
-                st.caption("Install reportlab: pip install reportlab")
         with hc_reset:
             if st.button("Reset", icon=":material/restart_alt:", key="btn_reset_data", use_container_width=True):
                 reset_all_data()
