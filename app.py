@@ -4935,6 +4935,17 @@ if current_page == "dashboard":
           height:300px !important;min-height:300px !important;max-height:300px !important;
           width:100% !important;margin:0 !important;box-sizing:border-box !important;
         }
+
+        /* Even vertical rhythm on the dashboard: header | KPI cards | row 1 | row 2, 16px between each
+           (same 16px as the gaps between cards side by side). Style-only helper blocks under the header
+           are hidden so they can not add random extra gaps; the header itself is untouched. */
+        html body .stApp .block-container > [data-testid="stVerticalBlock"]{gap:16px !important;}
+        html body .stApp:has(.st-key-dc_row1) .st-key-hero ~ [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] [data-testid="stMarkdownContainer"] > style:only-child),
+        html body .stApp:has(.st-key-dc_row1) *:has(> .st-key-hero) ~ [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] [data-testid="stMarkdownContainer"] > style:only-child){display:none !important;}
+        html body .stApp:has(.st-key-dc_row1) .st-key-hero{margin-bottom:0 !important;}
+        html body .stApp:has(.st-key-dc_row1) .status-strip{margin:0 !important;}
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row1,
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2{margin-top:0 !important;margin-bottom:0 !important;}
         </style>
         """.replace("__P__", "html body .stApp:has(.st-key-dc_row1) .status-strip .status-cell"),
         unsafe_allow_html=True,
