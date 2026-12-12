@@ -4032,7 +4032,7 @@ if current_page == "dashboard":
             unsafe_allow_html=True,
         )
     st.markdown(
-        f"<style>.stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins{{background:linear-gradient(rgba(255,255,255,0.45),rgba(255,255,255,0.45)),url('data:image/jpeg;base64,{KEY_ART_B64}') center/cover no-repeat !important;}}</style>",
+        f"<style>.stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins{{background:linear-gradient(rgba(255,255,255,0.10),rgba(255,255,255,0.10)),url('data:image/jpeg;base64,{KEY_ART_B64}') center/cover no-repeat !important;}}</style>",
         unsafe_allow_html=True,
     )
     with c_ins:
@@ -4967,6 +4967,16 @@ if current_page == "dashboard":
         html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins .dc-ins span{
           color:#14112E !important;text-shadow:none !important;
         }
+        /* Key insights: one accent colour per line, tinted glass so the picture shows through */
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins .dc-ins:nth-of-type(2){background:linear-gradient(90deg,rgba(237,233,254,.96),rgba(255,255,255,.78)) !important;
+          border:1px solid rgba(255,255,255,.9) !important;border-left:5px solid #7C3AED !important;box-shadow:0 6px 16px #7C3AED33 !important;}
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins .dc-ins:nth-of-type(2) i{background:linear-gradient(135deg,#7C3AED,#A78BFA) !important;color:#fff !important;box-shadow:0 3px 8px #7C3AED66 !important;}
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins .dc-ins:nth-of-type(3){background:linear-gradient(90deg,rgba(255,237,213,.96),rgba(255,255,255,.78)) !important;
+          border:1px solid rgba(255,255,255,.9) !important;border-left:5px solid #EA580C !important;box-shadow:0 6px 16px #EA580C33 !important;}
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins .dc-ins:nth-of-type(3) i{background:linear-gradient(135deg,#EA580C,#FBBF24) !important;color:#fff !important;box-shadow:0 3px 8px #EA580C66 !important;}
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins .dc-ins:nth-of-type(4){background:linear-gradient(90deg,rgba(209,250,229,.96),rgba(255,255,255,.78)) !important;
+          border:1px solid rgba(255,255,255,.9) !important;border-left:5px solid #0D9488 !important;box-shadow:0 6px 16px #0D948833 !important;}
+        html body .stApp:has(.st-key-dc_row1) .st-key-dc_row2 .dc-card.keyins .dc-ins:nth-of-type(4) i{background:linear-gradient(135deg,#0D9488,#34D399) !important;color:#fff !important;box-shadow:0 3px 8px #0D948866 !important;}
         </style>
         """.replace("__P__", "html body .stApp:has(.st-key-dc_row1) .status-strip .status-cell"),
         unsafe_allow_html=True,
