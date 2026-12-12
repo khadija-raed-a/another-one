@@ -2951,15 +2951,15 @@ with st.container(key="hero"):
         ".status-cell .stat-icon{width:34px !important;height:34px !important;}"
         ".status-cell .stat-val{font-size:20px !important;line-height:1.15 !important;}"
         "</style>"
-    ) if current_page in ("dashboard", "data") else ""
+    ) if current_page in ("dashboard", "data", "weights") else ""
     # other inner pages: compact, rounded, free-standing hero
     inner_css = ""
-    if current_page not in ("dashboard", "data"):
+    if current_page not in ("dashboard", "data", "weights"):
         inner_css = (
             "<style>.st-key-hero{padding:16px 26px 20px 26px !important;border-radius:20px !important;margin-bottom:12px;}"
             ".st-key-hero .page-title{font-size:28px !important;}</style>"
         )
-    if current_page in ("weights", "methodology", "results"):
+    if current_page in ("methodology", "results"):
         inner_css += (
             "<style>"
             ".st-key-hero{padding:14px 24px 18px 24px !important;margin-bottom:10px !important;overflow:visible !important;}"
@@ -4231,11 +4231,8 @@ elif current_page == "data":
 elif current_page == "weights":
     st.markdown(
         "<style>"
-        "[data-testid='stElementContainer']:has(> [data-testid='stMarkdown'] [data-testid='stMarkdownContainer'] > style:only-child){display:none !important;}"
-        ".st-key-hero{padding:14px 24px 18px 24px !important;margin-bottom:10px !important;overflow:visible !important;}"
-        ".st-key-hero .page-kicker{display:inline-block !important;margin-bottom:2px !important;}"
-        ".st-key-hero .page-title{font-size:24px !important;}"
-        ".st-key-hero .page-sub{font-size:12.5px !important;margin:4px 0 0 0 !important;padding-bottom:2px !important;line-height:1.4 !important;}"
+        ".st-key-hero ~ [data-testid='stElementContainer']:has(> [data-testid='stMarkdown'] [data-testid='stMarkdownContainer'] > style:only-child),"
+        "*:has(> .st-key-hero) ~ [data-testid='stElementContainer']:has(> [data-testid='stMarkdown'] [data-testid='stMarkdownContainer'] > style:only-child){display:none !important;}"
         ".st-key-ptiles [data-testid='stVerticalBlockBorderWrapper']{padding:0.45rem 0.3rem !important;border-radius:12px !important;overflow:visible !important;}"
         ".st-key-ptiles [data-testid='stVerticalBlock']{gap:0.3rem !important;}"
         ".st-key-ptiles [data-testid='stHorizontalBlock']{gap:0.35rem !important;}"
@@ -4804,52 +4801,9 @@ elif current_page == "methodology":
             unsafe_allow_html=True,
         )
 
-# =====================================================================
-# UNIFIED HERO: the Weights page uses the same header as "Decision overview"
-# (ship picture, dark-purple fade, white text, same size). Kept at the end
-# of the script so it overrides the per-page hero tweaks above.
-# =====================================================================
-if current_page == "weights":
-    st.markdown(
-        """
-        <style>
-        __TOP__
-        .stApp .st-key-hero{
-          background-image:url("__HERO__") !important;
-          position:relative !important;overflow:hidden !important;border:0 !important;border-radius:18px !important;
-          box-shadow:0 4px 18px rgba(80,60,160,.06) !important;
-          min-height:180px !important;height:auto !important;padding:24px 36px !important;
-          margin-top:0 !important;margin-bottom:12px !important;
-        }
-        .stApp .st-key-hero::before{
-          content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-          background:linear-gradient(90deg,rgba(64,36,120,.92) 0%,rgba(64,36,120,.78) 42%,rgba(64,36,120,0) 72%);
-        }
-        .stApp .st-key-hero .page-head{position:relative !important;z-index:1 !important;min-height:0 !important;align-items:flex-start !important;}
-        .stApp .st-key-hero .page-title{font-size:46px !important;font-weight:850 !important;color:#FFFFFF !important;
-          font-family:'Plus Jakarta Sans',sans-serif !important;margin:0 0 5px 0 !important;}
-        .stApp .st-key-hero .page-sub{font-size:16px !important;color:#FFFFFF !important;max-width:60% !important;
-          display:-webkit-box !important;-webkit-box-orient:vertical !important;-webkit-line-clamp:2 !important;overflow:hidden !important;
-          margin:0 !important;padding-bottom:2px !important;line-height:1.48 !important;}
-        .stApp .st-key-hero .page-kicker{font-size:13px !important;padding:6px 16px !important;margin-bottom:5px !important;
-          color:#FFFFFF !important;border:1px solid rgba(255,255,255,.7) !important;background:rgba(255,255,255,.14) !important;
-          border-radius:999px !important;}
-        .stApp .st-key-hero .hero-title-row{margin:0 !important;}
-        .stApp .st-key-hero .last-run{display:none !important;}
-        .stApp .st-key-hero{background-color:#F4F0FF !important;background-size:cover !important;
-          background-position:center 85% !important;background-repeat:no-repeat !important;}
-        </style>
-        """.replace("__HERO__", hero_bg_uri).replace(
-            "__TOP__",
-            ".block-container{padding-top:0.15rem !important;margin-top:-1.45rem !important;}"
-            if current_page in ("dashboard", "data") else "",
-        ),
-        unsafe_allow_html=True,
-    )
-
 # White hero text (same dark-purple fade as "Decision overview") on the remaining pages;
 # their sizes and spacing stay as they were.
-if current_page in ("data", "results", "methodology"):
+if current_page in ("data", "weights", "results", "methodology"):
     st.markdown(
         """
         <style>
@@ -4870,34 +4824,13 @@ if current_page in ("data", "results", "methodology"):
 # ALL OTHER PAGES: use the same top spacing as "Decision overview" (the dashboard
 # keeps its own rule above). Applies on wide screens only.
 # =====================================================================
-if current_page in ("data", "results", "methodology"):
+if current_page in ("data", "weights", "results", "methodology"):
     st.markdown(
         """
         <style>
         .block-container {
           padding-top: 0.15rem !important;
           margin-top: -1.45rem !important;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
-
-# WEIGHTS: keep the spacing that already matched "Decision overview" on wide screens.
-if current_page == "weights":
-    st.markdown(
-        """
-        <style>
-        /* Ship picture in the Weights header: moved down a bit (lower % = lower image). */
-        /* Ship picture: back to the previous position. */
-        .stApp .st-key-hero { background-position: center 62% !important; }
-        /* The big card and everything under it: moved down a little. */
-        html body .stApp .block-container { margin-top: -1.3rem !important; }
-        @media (min-width: 1100px) {
-          .block-container {
-            padding-top: 0rem !important;
-            margin-top: -1.45rem !important;
-          }
         }
         </style>
         """,
