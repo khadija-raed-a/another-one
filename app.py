@@ -4866,6 +4866,73 @@ if current_page in ("data", "weights", "results", "methodology"):
         unsafe_allow_html=True,
     )
 
+
+# =====================================================================
+# DASHBOARD KPI CARDS: one clean, consistent design (accent colour per card)
+# Kept at the end of the script so it replaces the older stacked tweaks.
+# =====================================================================
+if current_page == "dashboard":
+    st.markdown(
+        """
+        <style>
+        __P__:nth-child(1){--acc:#7C3AED;--acc-d:#5B21B6;--acc-bg:#F4EEFF;--acc-line:#E2D5FB;--acc-rgb:124,58,237;}
+        __P__:nth-child(2){--acc:#2563EB;--acc-d:#1E40AF;--acc-bg:#EAF2FF;--acc-line:#CFE0FB;--acc-rgb:37,99,235;}
+        __P__:nth-child(3){--acc:#10B981;--acc-d:#047857;--acc-bg:#E8F8F1;--acc-line:#C3EADA;--acc-rgb:16,185,129;}
+        __P__:nth-child(4){--acc:#F97316;--acc-d:#C2410C;--acc-bg:#FFF2E6;--acc-line:#FBD9B8;--acc-rgb:249,115,22;}
+        __P__.warn:nth-child(3){--acc:#F97316;--acc-d:#C2410C;--acc-bg:#FFF2E6;--acc-line:#FBD9B8;--acc-rgb:249,115,22;}
+        __P__.warn:nth-child(4){--acc:#EF4444;--acc-d:#B91C1C;--acc-bg:#FEEEEE;--acc-line:#F8CDCD;--acc-rgb:239,68,68;}
+        __P__.quiet:nth-child(3){--acc:#94A3B8;--acc-d:#64748B;--acc-bg:#F3F5F9;--acc-line:#E2E8F0;--acc-rgb:148,163,184;}
+
+        __P__:nth-child(n){
+          position:relative !important;overflow:hidden !important;display:flex !important;align-items:center !important;
+          gap:18px !important;min-height:128px !important;padding:18px 22px 18px 28px !important;
+          background:linear-gradient(135deg,var(--acc-bg) 0%,#FFFFFF 64%) !important;
+          border:1px solid var(--acc-line) !important;border-bottom:1px solid var(--acc-line) !important;
+          border-radius:20px !important;
+          box-shadow:0 10px 24px rgba(var(--acc-rgb),.10),0 1px 2px rgba(30,27,75,.04) !important;
+        }
+        __P__:nth-child(n)::before{
+          content:"";position:absolute;left:0;top:20px;bottom:20px;width:5px;border-radius:0 6px 6px 0;
+          background:linear-gradient(180deg,var(--acc),var(--acc-d));z-index:2;
+        }
+        __P__:nth-child(n)::after{
+          content:"";position:absolute;left:auto;bottom:auto;right:-34px;top:-34px;width:130px;height:130px;
+          border-radius:50%;background:radial-gradient(circle,rgba(var(--acc-rgb),.16) 0%,rgba(var(--acc-rgb),0) 70%) !important;
+          pointer-events:none;z-index:0;
+        }
+        __P__:nth-child(n) > *{position:relative;z-index:1;}
+        __P__:nth-child(n) .stat-icon{
+          flex:0 0 auto;width:66px !important;height:66px !important;border-radius:18px !important;
+          background:linear-gradient(145deg,#FFFFFF 0%,var(--acc-bg) 100%) !important;
+          border:1px solid var(--acc-line) !important;
+          box-shadow:0 8px 16px rgba(var(--acc-rgb),.18),inset 0 1px 0 #fff !important;
+          display:flex !important;align-items:center;justify-content:center;
+        }
+        __P__:nth-child(n) .stat-icon svg{width:34px !important;height:34px !important;}
+        __P__:nth-child(n) > div:last-child{
+          position:static !important;display:flex !important;flex-direction:column !important;min-width:0;gap:0 !important;
+          transform:none !important;top:auto !important;margin:0 !important;
+        }
+        __P__:nth-child(n) .stat-lbl{
+          order:0 !important;position:static !important;margin:0 0 2px 0 !important;
+          font-size:12px !important;font-weight:800 !important;letter-spacing:.09em !important;text-transform:uppercase !important;
+          color:var(--acc-d) !important;
+        }
+        __P__:nth-child(n) .stat-val,__P__:nth-child(n) .stat-val.good{
+          order:1 !important;position:static !important;margin:0 !important;
+          font-size:44px !important;line-height:1.05 !important;font-weight:800 !important;letter-spacing:-.02em !important;
+          color:#1E1B4B !important;font-variant-numeric:tabular-nums;
+        }
+        __P__:nth-child(n) .stat-sub{
+          order:2 !important;position:static !important;top:auto !important;margin:5px 0 0 0 !important;
+          font-size:13px !important;font-weight:500 !important;line-height:1.35 !important;color:#6B6785 !important;white-space:normal !important;
+        }
+        __P__:nth-child(n) .kpi-badge{display:none !important;}
+        </style>
+        """.replace("__P__", "html body .stApp:has(.st-key-dc_row1) .status-strip .status-cell"),
+        unsafe_allow_html=True,
+    )
+
 # =====================================================================
 # SAME TOP SPACING ON EVERY SECTION (matches the dashboard, sidebar open or closed)
 # =====================================================================
