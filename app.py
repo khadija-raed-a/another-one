@@ -4925,8 +4925,8 @@ st.markdown(
 # One small script measures how tall the page content is against the window and scales only the content
 # area (.block-container) so it "just fits":
 #   - Decision dashboard: zoom OUT only (never enlarged).
-#   - Company data / Weights & comparisons / Results & ranking / Methodology: zoom IN when the page is
-#     shorter than the window (up to MAX_ZOOM_IN) and zoom OUT when it is taller.
+#   - Company data / Weights & comparisons / Results & ranking / Methodology: zoom IN only, when the page is
+#     shorter than the window (up to MAX_ZOOM_IN). They are never shrunk.
 # It re-checks on window / sidebar resize and whenever the page content changes. Below 1100px wide it does nothing.
 components.html(
     '''
@@ -4934,7 +4934,7 @@ components.html(
     (function() {
       const win = window.parent, doc = win.document;
       if (win.__dashFit) { try { win.__dashFit.stop(); } catch (e) {} }
-      const MIN_ZOOM = 0.5;       // never shrink below this; the page scrolls instead
+      const MIN_ZOOM = 0.5;       // dashboard only: never shrink below this; the page scrolls instead
       const MAX_ZOOM_IN = 1.3;    // how far the non-dashboard pages may be enlarged
       let timer = null, ro = null, mo = null, watched = null;
 
@@ -4972,7 +4972,9 @@ components.html(
           if (fits(main, bc, maxZ)) return;           // fits even at the maximum zoom-in: keep it
           lo = 1; hi = maxZ;                          // lo fits, hi does not
         } else {
-          if (!fits(main, bc, MIN_ZOOM)) { apply(bc, MIN_ZOOM); return; }   // too tall even at the minimum
+          clear(bc);                                  // taller than the window: leave it at normal size
+          if (!isDash) return;                        // the other pages are only ever zoomed IN
+          if (!fits(main, bc, MIN_ZOOM)) { apply(bc, MIN_ZOOM); return; }   // dashboard: too tall even at the minimum
           lo = MIN_ZOOM; hi = 1;
         }
         for (let i = 0; i < 9; i++) {                 // find the largest zoom that still fits
