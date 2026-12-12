@@ -2433,19 +2433,7 @@ section[data-testid="stSidebar"],
         .st-key-hero .page-title, .st-key-hero .page-sub { color: #FFFFFF !important; }
         .st-key-hero .page-kicker { color: #FFFFFF !important; border-color: rgba(255,255,255,.7) !important; background: rgba(255,255,255,.14) !important; }
         @media (min-width: 1100px) and (max-width: 1599px) {
-          .stApp:not(:has(.st-key-dc_row1)) { zoom: 0.85; }
-          .stApp:not(:has(.st-key-dc_row1)) [data-testid="stAppViewContainer"],
-          .stApp:not(:has(.st-key-dc_row1)) [data-testid="stMain"] {
-            height: calc(100vh / 0.85) !important;
-            max-height: calc(100vh / 0.85) !important;
-            overflow-y: auto !important;
-            overflow-x: hidden !important;
-          }
-          .stApp:not(:has(.st-key-dc_row1)) [data-testid="stSidebar"],
-          .stApp:not(:has(.st-key-dc_row1)) [data-testid="stSidebarContent"] {
-            min-height: calc(100vh / 0.85) !important;
-            height: auto !important;
-          }
+          .stApp { zoom: 0.85; }
         }
 </style>
 
@@ -3493,7 +3481,16 @@ if current_page == "dashboard":
         .stApp:has(.st-key-dc_row1) .status-cell:nth-child(1) .stat-lbl {
           font-size: 15px !important;
         }
-
+        /* Zoom fixes: the page is scaled to 85%, so full-height containers must be taller to still fill the window */
+        @media (min-width: 1100px) and (max-width: 1599px) {
+          [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+            height: calc(100vh / 0.85) !important; max-height: calc(100vh / 0.85) !important;
+            overflow-y: auto !important; overflow-x: hidden !important;
+          }
+          [data-testid="stSidebar"], [data-testid="stSidebarContent"] {
+            min-height: calc(100vh / 0.85) !important; height: auto !important;
+          }
+        }
         /* Alternatives: keep the sub-text above the purple wave so it stays readable */
         .stApp:has(.st-key-dc_row1) .status-cell:nth-child(1) .stat-sub {
           position: relative !important; top: -10px !important; z-index: 2 !important;
@@ -4919,5 +4916,83 @@ st.markdown(
     }
     </style>
     """,
+    unsafe_allow_html=True,
+)
+
+# =====================================================================
+# DECISION DASHBOARD ONLY: zoom out just enough that the whole page fits the window (no scrolling)
+# =====================================================================
+# The script only touches the dashboard's content area (.block-container). It measures how far the page
+# overflows its scroll area, shrinks it by exactly that ratio, and re-checks on window / sidebar resize.
+# Other pages are left alone, and the zoom is removed again as soon as you leave the dashboard.
+components.html(
+    '''
+    <script>
+    (function() {
+      const win = window.parent, doc = win.document;
+      if (win.__dashFit) { try { win.__dashFit.stop(); } catch (e) {} }
+      const MIN_ZOOM = 0.5;      // never shrink below this; the page scrolls instead
+      let timer = null, ro = null, mo = null, watched = null;
+
+      function mainEl() {
+        return doc.querySelector('[data-testid="stMain"]') || doc.querySelector('section.main');
+      }
+      function clear(bc) {
+        bc.style.removeProperty('zoom');
+        bc.style.removeProperty('max-width');
+        bc.style.removeProperty('box-sizing');
+      }
+      function fit() {
+        const main = mainEl();
+        if (!main) return;
+        const bc = main.querySelector('.block-container');
+        if (!bc) return;
+        if (watched !== main && ro) { ro.disconnect(); ro.observe(main); watched = main; }
+        const isDash = !!main.querySelector('.st-key-dc_row1');
+        clear(bc);                                  // always measure from the natural size
+        if (!isDash || win.innerWidth < 1100) return;
+        let z = 1;
+        for (let i = 0; i < 8; i++) {
+          const sh = main.scrollHeight, ch = main.clientHeight;
+          if (sh <= ch + 1) break;                  // already fits
+          z = Math.max(MIN_ZOOM, z * (ch / sh) * 0.995);
+          bc.style.setProperty('zoom', z.toFixed(4), 'important');
+          bc.style.setProperty('max-width', 'none', 'important');
+          bc.style.setProperty('box-sizing', 'border-box', 'important');
+          if (z <= MIN_ZOOM) break;
+        }
+      }
+      function schedule() {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          fit();
+          setTimeout(fit, 350);                     // once more after fonts / charts settle
+        }, 60);
+      }
+      function stop() {
+        clearTimeout(timer);
+        if (ro) ro.disconnect();
+        if (mo) mo.disconnect();
+        win.removeEventListener('resize', schedule);
+        const main = mainEl(), bc = main && main.querySelector('.block-container');
+        if (bc) clear(bc);
+      }
+
+      win.addEventListener('resize', schedule);
+      if (win.ResizeObserver) { ro = new win.ResizeObserver(schedule); }
+      mo = new win.MutationObserver(schedule);     // childList only, so our own style changes never re-trigger it
+      mo.observe(doc.body, { childList: true, subtree: true });
+      win.__dashFit = { stop: stop };
+      schedule();
+    })();
+    </script>
+    ''',
+    height=0,
+    width=0,
+)
+# the helper iframe is 0px tall but would still take a row gap (and add to the page height): take it out of the layout flow
+st.markdown(
+    "<style>[data-testid='stElementContainer']:has(iframe[height='0']),"
+    ".element-container:has(iframe[height='0']){position:absolute !important;width:0 !important;height:0 !important;overflow:hidden !important;margin:0 !important;}</style>",
     unsafe_allow_html=True,
 )
