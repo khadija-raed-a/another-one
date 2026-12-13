@@ -4832,131 +4832,215 @@ elif current_page == "results":
 # VIEW 5: METHODOLOGY (STEP-BY-STEP EXPLANATION & FORMULAS)
 # =====================================================================
 elif current_page == "methodology":
-    def _m_title(icon_name, color, text):
-        return f"<div class='cmp-title' style='font-size:16px;'>{title_icon(icon_name, color)}{text}</div>"
+    st.markdown(
+        "<style>"
+        ".mt-grid{display:grid;gap:10px;}"
+        ".mt-steps{grid-template-columns:repeat(auto-fit,minmax(168px,1fr));margin-top:10px;}"
+        ".mt-step{background:#FAFBFD;border:1px solid #EEF2F6;border-radius:14px;padding:12px 13px;}"
+        ".mt-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--violet),#7C3AED);color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;box-shadow:0 3px 8px rgba(91,70,246,.28);}"
+        ".mt-num.or{background:linear-gradient(135deg,#F97316,#EA580C);box-shadow:0 3px 8px rgba(249,115,22,.28);}"
+        ".mt-step b{display:block;font-size:13px;color:#0F172A;}"
+        ".mt-step span{display:block;font-size:11.5px;color:#64748B;margin-top:3px;line-height:1.45;}"
+        ".mt-hier{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:10px;}"
+        ".mt-tier{width:100%;border-radius:14px;padding:12px 14px;text-align:center;}"
+        ".mt-tier small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:4px;}"
+        ".mt-tier b{font-size:14px;}"
+        ".mt-top{background:linear-gradient(135deg,#4732E3,#7C3AED);color:#fff;}"
+        ".mt-mid{background:#F3EFFF;border:1px solid #E3D9FA;color:#3B2BC4;}"
+        ".mt-bot{background:#FFF7ED;border:1px solid #FDBA74;color:#C2410C;}"
+        ".mt-conn{display:flex;align-items:center;gap:8px;font-size:10.5px;color:#94A3B8;padding:4px 0;}"
+        ".mt-conn i{display:block;width:2px;height:16px;background:#CBD5E1;border-radius:2px;}"
+        ".mt-chip{display:inline-block;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #E3D9FA;color:#4732E3;margin:3px 3px 0 0;}"
+        ".mt-feat{display:flex;gap:11px;align-items:flex-start;background:#FAFBFD;border:1px solid #EEF2F6;border-radius:14px;padding:11px 13px;margin-top:10px;}"
+        ".mt-feat b{display:block;font-size:13px;color:#0F172A;}"
+        ".mt-feat span{display:block;font-size:11.8px;color:#64748B;margin-top:2px;line-height:1.45;}"
+        ".mt-scale{grid-template-columns:repeat(5,1fr);margin-top:10px;}"
+        ".mt-sv{border-radius:12px;padding:10px 6px;text-align:center;border:1px solid #E3D9FA;}"
+        ".mt-sv b{display:block;font-size:20px;font-weight:800;color:#2E2490;}"
+        ".mt-sv span{display:block;font-size:10.5px;color:#475569;margin-top:2px;line-height:1.3;}"
+        ".mt-note{font-size:11.5px;color:#64748B;margin:8px 0 6px 0;line-height:1.5;}"".mt-grid{margin-bottom:4px;}"".mt-feat .mt-ctype{display:inline-block;margin:0;}"".mt-pm th,.mt-pm td,.mt-ex th,.mt-ex td{padding:8px 8px !important;}"".mt-ex td.pm-w{min-width:130px;padding-right:12px !important;}"
+        ".mt-formula{display:inline-block;background:#F8F7FF;border:1px solid #ECEAFE;border-radius:9px;padding:5px 10px;font-size:12px;font-weight:600;color:#4F46E5;margin-top:6px;}"
+        ".mt-ri{grid-template-columns:repeat(10,1fr);gap:4px;margin-top:8px;}"
+        ".mt-ri div{background:#F8FAFC;border:1px solid #EEF2F6;border-radius:9px;text-align:center;padding:5px 0;font-size:11px;color:#64748B;}"
+        ".mt-ri div b{display:block;font-size:12.5px;color:#0F172A;}"
+        ".mt-ri div.on{background:#F3EFFF;border-color:#C9BBF7;}"
+        ".mt-ri div.on b{color:#4732E3;}"
+        ".mt-tl{position:relative;margin-top:12px;padding-left:4px;}"
+        ".mt-tli{display:flex;gap:13px;padding-bottom:14px;position:relative;}"
+        ".mt-tli:not(:last-child):before{content:'';position:absolute;left:12px;top:28px;bottom:2px;width:2px;background:#E3D9FA;}"
+        ".mt-tli .mt-num{margin:0;flex:none;}"
+        ".mt-tli b{display:block;font-size:13.5px;color:#0F172A;}"
+        ".mt-tli span{display:block;font-size:12px;color:#64748B;margin-top:2px;line-height:1.45;}"
+        ".mt-pm td.given{background:rgba(91,70,246,.17);color:#3B2BC4;font-weight:700;}"
+        ".mt-pm td.mirror{background:rgba(249,115,22,.15);color:#C2410C;font-weight:700;}"
+        ".mt-legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px 0;}"
+        ".mt-legend span{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid #E2E8F0;color:#475569;background:#fff;}"
+        ".mt-legend .g{background:rgba(91,70,246,.17);color:#3B2BC4;border-color:#C9BBF7;}"
+        ".mt-legend .m{background:rgba(249,115,22,.15);color:#C2410C;border-color:#FDBA74;}"
+        ".mt-legend .d{background:#F1F5F9;color:#64748B;}"
+        ".mt-ctype{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;}"
+        ".mt-ctype.ben{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;}"
+        ".mt-ctype.cost{background:#FFF7ED;color:#C2410C;border:1px solid #FDBA74;}"
+        ".mt-wbar{display:flex;align-items:center;gap:8px;min-width:110px;}"
+        ".mt-wbar .w-track{flex:1;}"
+        ".mt-wbar b{font-size:12px;color:#EA580C;min-width:40px;text-align:right;font-variant-numeric:tabular-nums;}"
+        "</style>",
+        unsafe_allow_html=True,
+    )
 
-    def _m_p(text):
-        return f"<p style='font-size:13px;color:#475569;line-height:1.6;margin:6px 0 8px 0;'>{text}</p>"
-
-    def _m_formula(text):
-        return f"<div class='formula-box'>{text}</div>"
-
-    def _m_table(headers, rows, right_from=None):
-        def _al(i):
-            return " style='text-align:right;'" if right_from is not None and i >= right_from else ""
-        th = "".join(f"<th{_al(i)}>{h}</th>" for i, h in enumerate(headers))
-        body = "".join(
-            "<tr>" + "".join(f"<td{_al(i)}>{c}</td>" for i, c in enumerate(r)) + "</tr>"
-            for r in rows
+    def _mt_head(icon_name, color, title, sub=""):
+        return (
+            f"<div class='cmp-title' style='font-size:16px;'>{title_icon(icon_name, color)}{title}</div>"
+            + (f"<div class='cmp-sub' style='margin:3px 0 0 32px;'>{sub}</div>" if sub else "")
         )
-        return f"<table class='res-table'><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>"
+
+    def _mt_step(num, title, desc, extra="", cls=""):
+        return f"<div class='mt-step'><div class='mt-num {cls}'>{num}</div><b>{title}</b><span>{desc}</span>{extra}</div>"
+
+    def _mt_stat(icon_name, color, label, value, sub):
+        return (
+            f"<div class='stat-box'><div class='stat-icon' style='background:{color}1A;border:1px solid {color}40;'>"
+            f"{icon(icon_name, color=color, size=17)}</div>"
+            f"<div><div class='stat-lbl'>{label}</div><div class='stat-val'>{value}</div><div class='stat-sub'>{sub}</div></div></div>"
+        )
+
+    def _mt_gauge(cr_value, ok, head, sub):
+        mk_col = "#059669" if ok else "#EA580C"
+        left = max(2.0, min(98.0, cr_value / 0.20 * 100.0))
+        return (
+            f"<div class='cg'><span class='lim'></span><span class='mk' style='left:{left:.1f}%;color:{mk_col};'>{cr_value:.3f}"
+            f"<em style='background:{mk_col};'></em></span></div>"
+            "<div class='cg-scale'><span>0</span><span>Limit 0.10</span><span>0.20</span></div>"
+            f"<div class='cg-ok{'' if ok else ' warn'}'><div class='tick'>{'✓' if ok else '!'}</div>"
+            f"<div><b>{head}</b><span>{sub}</span></div></div>"
+        )
 
     _n_crit = len(CRITERIA)
     _n_pairs = _n_crit * (_n_crit - 1) // 2
 
-    # ---- 0 · Big picture -------------------------------------------------
-    with st.container(border=True):
-        st.markdown(
-            _m_title("info", VIOLET, "0 · The big picture — why AHP, and why TOPSIS after it")
-            + _m_p(
-                "Managers often set criterion weights by gut feeling, which can lead to a wrong decision. "
-                "<b>AHP</b> replaces the guess with a structured, checkable procedure, but it only produces the <b>weights</b>. "
-                "It cannot pick the best alternative by itself. <b>TOPSIS</b> then uses those weights to <b>rank</b> the companies."
+    st.markdown(
+        "<div class='stat-grid'>"
+        + _mt_stat("checklist", VIOLET, "Criteria", f"{_n_crit}", "compared in pairs")
+        + _mt_stat("swap", ORANGE, "Comparisons asked", f"{_n_pairs}", f"n(n − 1) / 2 for n = {_n_crit}")
+        + _mt_stat("shield_check", GREEN, "Consistency limit", "CR &lt; 0.10", "otherwise revise answers")
+        + _mt_stat("winner_cup", GOLD, "Pipeline", "AHP → TOPSIS", "weights, then ranking")
+        + "</div>",
+        unsafe_allow_html=True,
+    )
+
+    tab_ov, tab_ahp, tab_ex, tab_top, tab_crit = st.tabs(
+        ["Overview", "AHP: weights", "Worked example", "TOPSIS: ranking", "Criteria"]
+    )
+
+    # ---------------------------------------------------------------- Overview
+    with tab_ov:
+        ov_l, ov_r = st.columns([1.15, 1.0], gap="medium")
+        with ov_l:
+            with st.container(border=True):
+                chips = "".join(f"<span class='mt-chip'>{esc(c)}</span>" for c in CRITERIA)
+                st.markdown(
+                    _mt_head("checklist", VIOLET, "The hierarchy", "Decomposition: the problem as three levels. Order matters.")
+                    + "<div class='mt-hier'>"
+                    "<div class='mt-tier mt-top'><small>Top · Goal</small><b>Choose the best shipping company</b></div>"
+                    "<div class='mt-conn'><i></i></div>"
+                    f"<div class='mt-tier mt-mid'><small>Middle · Criteria</small>{chips}</div>"
+                    "<div class='mt-conn'><i></i><span>every criterion connects to every alternative</span><i></i></div>"
+                    "<div class='mt-tier mt-bot'><small>Bottom · Alternatives</small><b>The companies on the Data page</b></div>"
+                    "</div>",
+                    unsafe_allow_html=True,
+                )
+        with ov_r:
+            with st.container(border=True):
+                st.markdown(
+                    _mt_head("sparkles", ORANGE, "Why AHP, then TOPSIS", "Guessed weights lead to wrong decisions.")
+                    + f"<div class='mt-feat'><div class='stat-icon' style='background:{VIOLET}1A;'>{icon('scale', color=VIOLET, size=17)}</div>"
+                    "<div><b>AHP finds the weights</b><span>It compares criteria two at a time instead of asking for a percentage directly. It does not choose the best company by itself.</span></div></div>"
+                    f"<div class='mt-feat'><div class='stat-icon' style='background:{ORANGE}1A;'>{icon('winner_cup', color=ORANGE, size=17)}</div>"
+                    "<div><b>TOPSIS ranks the companies</b><span>It uses the AHP weights to score each company by closeness to the ideal.</span></div></div>"
+                    f"<div class='mt-feat'><div class='stat-icon' style='background:{GREEN}1A;'>{icon('shield_check', color=GREEN, size=17)}</div>"
+                    "<div><b>Structured and checkable</b><span>Pairwise questions are easier to answer, and the Consistency Ratio flags contradictions.</span></div></div>",
+                    unsafe_allow_html=True,
+                )
+
+    # ---------------------------------------------------------------- AHP
+    with tab_ahp:
+        with st.container(border=True):
+            st.markdown(
+                _mt_head("sparkles", VIOLET, "AHP in five steps", "Four ideas behind it: decomposition, pairwise comparison, synthesis (weights sum to 1) and the consistency ratio.")
+                + "<div class='mt-grid mt-steps'>"
+                + _mt_step(1, "Hierarchy", "Goal → criteria → alternatives.")
+                + _mt_step(2, "Saaty scale", "Turn judgments into numbers from 1 to 9.")
+                + _mt_step(3, "Pairwise matrix", "Compare every two criteria. Mirror cells fill themselves.")
+                + _mt_step(4, "Synthesis", "Column sum, normalization, row average gives the weights.")
+                + _mt_step(5, "Consistency", "Compute CR to check the answers don't contradict.")
+                + "</div>",
+                unsafe_allow_html=True,
             )
-            + _m_table(
-                ["Method", "Job"],
-                [["AHP", "Calculates the criteria weights (and checks the judgments are logical)"],
-                 ["TOPSIS", "Ranks the alternatives (companies) using those weights"]],
-            ),
-            unsafe_allow_html=True,
-        )
 
-    # ---- 1 · Hierarchy ---------------------------------------------------
-    with st.container(border=True):
-        _crit_chips = "".join(
-            f"<span class='pm-chip' style='display:inline-block;margin:2px 4px 2px 0;'>{esc(c)}</span>" for c in CRITERIA
-        )
-        st.markdown(
-            _m_title("checklist", VIOLET, "1 · Build the hierarchy (Decomposition)")
-            + _m_p("The problem is broken into three levels, and the order matters: Goal → Criteria → Alternatives. "
-                   "Every criterion connects to every alternative, so the lines cross between levels.")
-            + _m_table(
-                ["Level", "Contains", "In this app"],
-                [["Top", "Goal", "Choose the best shipping company"],
-                 ["Middle", "Criteria", _crit_chips],
-                 ["Bottom", "Alternatives", "The shipping companies you entered on the data page"]],
-            ),
-            unsafe_allow_html=True,
-        )
+        sc_l, sc_r = st.columns(2, gap="medium")
+        with sc_l:
+            with st.container(border=True):
+                tiles = "".join(
+                    f"<div class='mt-sv' style='background:rgba(91,70,246,{a});'><b>{v}</b><span>{t}</span></div>"
+                    for v, t, a in [("1", "Equal", 0.04), ("3", "Moderate", 0.10), ("5", "Strong", 0.17),
+                                    ("7", "Very strong", 0.25), ("9", "Extreme", 0.34)]
+                )
+                st.markdown(
+                    _mt_head("scale", VIOLET, "Saaty scale", "How much more important is one criterion than another?")
+                    + f"<div class='mt-grid mt-scale'>{tiles}</div>"
+                    "<div class='mt-note'><b>2, 4, 6, 8</b> are in-between values. Example: a bit more than moderate, less than strong → 4.</div>",
+                    unsafe_allow_html=True,
+                )
+        with sc_r:
+            with st.container(border=True):
+                st.markdown(
+                    _mt_head("swap", ORANGE, "Mirror cells", f"With {_n_crit} criteria you answer {_n_pairs} questions. The rest is automatic.")
+                    + "<table class='res-table pm-table mt-pm'><thead><tr><th class='row-h'></th><th>Speed</th><th>Cost</th><th>Quality</th></tr></thead><tbody>"
+                    "<tr><th class='row-h'>Speed</th><td class='diag'>1</td><td class='given'>4</td><td class='given'>2</td></tr>"
+                    "<tr><th class='row-h'>Cost</th><td class='mirror'>1/4</td><td class='diag'>1</td><td class='mirror'>1/3</td></tr>"
+                    "<tr><th class='row-h'>Quality</th><td class='mirror'>1/2</td><td class='given'>3</td><td class='diag'>1</td></tr>"
+                    "</tbody></table>"
+                    "<div class='mt-legend'><span class='g'>you answer</span><span class='m'>mirror = 1/x</span><span class='d'>diagonal = 1</span></div>",
+                    unsafe_allow_html=True,
+                )
 
-    # ---- 2 · AHP ---------------------------------------------------------
-    with st.container(border=True):
-        st.markdown(
-            _m_title("sparkles", VIOLET, "2 · Analytic Hierarchy Process (AHP) — finding criterion weights")
-            + _m_p("AHP rests on four ideas: <b>Decomposition</b> (the hierarchy), <b>Pairwise comparison</b>, "
-                   "<b>Synthesis</b> (final weights that sum to 1) and the <b>Consistency Ratio</b>. In practice it runs in five steps:")
-            + _m_table(
-                ["Step", "What happens"],
-                [["1 · Hierarchy", "Goal → criteria → alternatives"],
-                 ["2 · Saaty scale", "Turn the manager's answers into numbers from 1 to 9"],
-                 ["3 · Pairwise matrix", "Compare every two criteria; fill the mirror cells automatically"],
-                 ["4 · Synthesis", "Column sum → normalization → row average = weights"],
-                 ["5 · Consistency", "Compute CR to check the answers don't contradict each other"]],
-            ),
-            unsafe_allow_html=True,
-        )
-
-        st.markdown("<div class='cmp-title' style='margin-top:10px;'>Saaty scale</div>", unsafe_allow_html=True)
-        st.markdown(
-            _m_table(
-                ["Value", "Meaning"],
-                [["1", "Equal importance"], ["3", "Moderate importance"], ["5", "Strong importance"],
-                 ["7", "Very strong importance"], ["9", "Extreme importance"],
-                 ["2, 4, 6, 8", "Intermediate values between the two neighbouring judgments"]],
-            ),
-            unsafe_allow_html=True,
-        )
-
-        st.markdown("<div class='cmp-title' style='margin-top:10px;'>Pairwise comparisons and mirror cells</div>", unsafe_allow_html=True)
-        st.markdown(
-            _m_p(
-                f"The number of questions is n(n − 1) / 2. With n = {_n_crit} criteria that is "
-                f"<b>{_n_crit} × {_n_crit - 1} ÷ 2 = {_n_pairs} comparisons</b> (3 criteria need 3, 4 need 6). "
-                "The remaining cells are filled automatically: if A compared with B is <b>x</b>, then B compared with A is <b>1/x</b> "
-                "(the <i>mirror cells</i>). The diagonal is always <b>1</b> because a criterion is equally important as itself."
+        with st.container(border=True):
+            st.markdown(
+                _mt_head("db", VIOLET, "Synthesis: from matrix to weights")
+                + "<div class='mt-grid mt-steps'>"
+                + _mt_step("a", "Column sum", "Add up each column of the matrix.", "<div class='mt-formula'>Σ<sub>i</sub> a<sub>ij</sub></div>")
+                + _mt_step("b", "Normalization", "Divide each cell by its column sum. Each column now adds to 1.", "<div class='mt-formula'>r<sub>ij</sub> = a<sub>ij</sub> / Σ<sub>i</sub> a<sub>ij</sub></div>")
+                + _mt_step("c", "Weight average", "Average each row. That is the criterion's weight; all weights add to 1.", "<div class='mt-formula'>w<sub>i</sub> = (1/n) Σ<sub>j</sub> r<sub>ij</sub></div>")
+                + "</div>",
+                unsafe_allow_html=True,
             )
-            + _m_formula("n(n − 1) / 2 &nbsp;·&nbsp; a<sub>ji</sub> = 1 / a<sub>ij</sub> &nbsp;·&nbsp; a<sub>ii</sub> = 1"),
-            unsafe_allow_html=True,
-        )
 
-        st.markdown("<div class='cmp-title' style='margin-top:6px;'>Synthesis (computing the weights)</div>", unsafe_allow_html=True)
-        st.markdown(
-            _m_p("<b>1) Column sum</b> — add each column. <b>2) Normalization</b> — divide each cell by its column sum, so every column adds to 1. "
-                 "<b>3) Weight average</b> — average each row; that average is the criterion's weight, and all weights add to 1 (100%).")
-            + _m_formula("r<sub>ij</sub> = a<sub>ij</sub> / Σ<sub>i</sub> a<sub>ij</sub> &nbsp;·&nbsp; w<sub>i</sub> = (1/n) Σ<sub>j</sub> r<sub>ij</sub> &nbsp;·&nbsp; Σ w<sub>i</sub> = 1"),
-            unsafe_allow_html=True,
-        )
-
-        st.markdown("<div class='cmp-title' style='margin-top:6px;'>Consistency Ratio (CR)</div>", unsafe_allow_html=True)
-        st.markdown(
-            _m_p("AHP also checks the judgments. Example of a contradiction: Speed is 4× more important than Cost and Cost is 2× more important than Quality, "
-                 "so Speed should be about 8× more important than Quality. If the manager says Quality beats Speed, the answers are inconsistent. "
-                 "To measure it, λmax is the average of (A·w)<sub>i</sub> / w<sub>i</sub>, then:")
-            + _m_formula("CI = (λmax − n) / (n − 1) &nbsp;&nbsp;·&nbsp;&nbsp; CR = CI / RI")
-            + _m_table(
-                ["n", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
-                [["RI", "0", "0", "0.58", "0.90", "1.12", "1.24", "1.32", "1.41", "1.45", "1.49"]],
+        with st.container(border=True):
+            ri_vals = ["0", "0", "0.58", "0.90", "1.12", "1.24", "1.32", "1.41", "1.45", "1.49"]
+            ri_cells = "".join(
+                f"<div class='{'on' if i + 1 == _n_crit else ''}'>n={i + 1}<b>{v}</b></div>" for i, v in enumerate(ri_vals)
             )
-            + _m_table(
-                ["Result", "Meaning", "Action"],
-                [["CR &lt; 0.10", "Consistent answers", "Accept the weights and continue"],
-                 ["CR ≥ 0.10", "Contradictions in the answers", "Don't rely on these weights; revise the pairwise comparisons"]],
-            ),
-            unsafe_allow_html=True,
-        )
+            cl, cr_ = st.columns([1.1, 1.0], gap="medium")
+            with cl:
+                st.markdown(
+                    _mt_head("shield", GREEN, "Consistency Ratio", "Catches contradictions in the manager's answers.")
+                    + "<p style='font-size:12.5px;color:#475569;line-height:1.55;margin:8px 0 0 0;'>If Speed is 4× Cost and Cost is 2× Quality, "
+                    "Speed should be about 8× Quality. Saying Quality beats Speed is a contradiction.</p>"
+                    "<div class='mt-formula'>CI = (λmax − n) / (n − 1) &nbsp;·&nbsp; CR = CI / RI</div>"
+                    "<div class='mt-note'>λmax is the average of (A·w)<sub>i</sub> / w<sub>i</sub>. RI is a fixed value that depends on n (your matrix is highlighted).</div>"
+                    f"<div class='mt-grid mt-ri'>{ri_cells}</div>",
+                    unsafe_allow_html=True,
+                )
+            with cr_:
+                st.markdown(
+                    "<div class='cmp-title'>Decision rule</div>"
+                    "<div class='cg-ok'><div class='tick'>✓</div><div><b>CR &lt; 0.10</b><span>Consistent. Accept the weights and continue.</span></div></div>"
+                    "<div class='cg-ok warn'><div class='tick'>!</div><div><b>CR ≥ 0.10</b><span>Contradictions. Don't rely on these weights; revise the comparisons.</span></div></div>",
+                    unsafe_allow_html=True,
+                )
 
-    # ---- 3 · Worked example (computed live) ------------------------------
-    with st.container(border=True):
+    # ---------------------------------------------------------------- Worked example
+    with tab_ex:
         _ex_names = ["Fees", "Reputation", "Location"]
         _ex = np.array([[1, 1 / 3, 1 / 5], [3, 1, 2], [5, 1 / 2, 1]], dtype=float)
         _ex_n = _ex.shape[0]
@@ -4966,67 +5050,118 @@ elif current_page == "methodology":
         _ex_lmax = float(np.mean((_ex @ _ex_w) / _ex_w))
         _ex_ci = (_ex_lmax - _ex_n) / (_ex_n - 1)
         _ex_cr = _ex_ci / RI_TABLE[_ex_n]
-        _frac = {1 / 3: "1/3", 1 / 5: "1/5", 1 / 2: "1/2"}
-        _fmt = lambda v: _frac.get(v, f"{v:g}")
-        _ex_rows = [[f"<b>{_ex_names[i]}</b>"] + [_fmt(v) for v in _ex[i]] for i in range(_ex_n)]
-        _ex_rows.append(["<b>Column sum</b>"] + [f"{v:.3f}" for v in _ex_cs])
-        _norm_rows = [[f"<b>{_ex_names[i]}</b>"] + [f"{v:.3f}" for v in _ex_norm[i]] + [f"<b>{_ex_w[i] * 100:.1f}%</b>"] for i in range(_ex_n)]
         _cr_ok = _ex_cr < 0.10
-        st.markdown(
-            _m_title("scale", ORANGE, "3 · Worked example — choosing a university (3 criteria)")
-            + _m_p("Answers: Reputation vs Fees = 3, Location vs Fees = 5, Reputation vs Location = 2. "
-                   "The mirror cells (1/3, 1/5, 1/2) and the diagonal of 1s are filled automatically.")
-            + "<div class='cmp-title' style='margin-top:6px;'>Pairwise matrix + column sum</div>"
-            + _m_table(["", *_ex_names], _ex_rows)
-            + "<div class='cmp-title' style='margin-top:10px;'>Normalization + weight average</div>"
-            + _m_table(["", *_ex_names, "Weight"], _norm_rows)
-            + _m_p(f"Reputation is the most important criterion ({_ex_w[1] * 100:.1f}%), then Location ({_ex_w[2] * 100:.1f}%), then Fees ({_ex_w[0] * 100:.1f}%).")
-            + "<div class='cmp-title' style='margin-top:6px;'>Consistency check</div>"
-            + _m_table(
-                ["λmax", "CI = (λmax − 3) / 2", "RI (n = 3)", "CR = CI / RI", "Verdict"],
-                [[f"{_ex_lmax:.3f}", f"{_ex_ci:.3f}", "0.58", f"<b>{_ex_cr:.3f}</b>",
-                  "Consistent" if _cr_ok else "Above 0.10 → the comparisons should be revised"]],
+        _frac = {1 / 3: "1/3", 1 / 5: "1/5", 1 / 2: "1/2"}
+
+        def _ex_td(i, j, v):
+            if i == j:
+                return "<td class='diag'>1</td>"
+            if v > 1.0:
+                return f"<td class='fav' style='background:rgba(91,70,246,{min(0.34, 0.08 + (v - 1.0) * 0.032):.2f});'>{v:g}</td>"
+            return f"<td>{_frac.get(v, f'{v:g}')}</td>"
+
+        with st.container(border=True):
+            st.markdown(
+                _mt_head("scale", ORANGE, "Choosing a university", "Student compares Fees, Reputation and Location. Answers: Reputation vs Fees = 3, Location vs Fees = 5, Reputation vs Location = 2."),
+                unsafe_allow_html=True,
             )
-            + _m_p("The lecture notes stop before calculating CR. Here it is worked out from the same matrix. "
-                   "Also note the notes mention both 7 and 2 for Reputation vs Location; this example uses 2, as in the lecture's table."),
-            unsafe_allow_html=True,
-        )
+            ex_l, ex_r = st.columns([1.35, 1.0], gap="medium")
+            with ex_l:
+                head = "".join(f"<th>{n_}</th>" for n_ in _ex_names)
+                rows1 = "".join(
+                    f"<tr><th class='row-h'>{_ex_names[i]}</th>" + "".join(_ex_td(i, j, _ex[i, j]) for j in range(_ex_n)) + "</tr>"
+                    for i in range(_ex_n)
+                )
+                sums = "".join(f"<td><b>{v:.3f}</b></td>" for v in _ex_cs)
+                st.markdown(
+                    "<div class='cmp-title'>1 · Pairwise matrix and column sums</div>"
+                    f"<table class='res-table pm-table mt-ex'><thead><tr><th class='row-h'></th>{head}</tr></thead><tbody>{rows1}"
+                    f"<tr><th class='row-h'>Column sum</th>{sums}</tr></tbody></table>",
+                    unsafe_allow_html=True,
+                )
+                rows2 = "".join(
+                    f"<tr><th class='row-h'>{_ex_names[i]}</th>" + "".join(f"<td>{v:.3f}</td>" for v in _ex_norm[i])
+                    + f"<td class='pm-w'><span class='mt-wbar'><span class='w-track'><span class='w-fill' style='display:block;width:{_ex_w[i] * 100:.1f}%;background:linear-gradient(90deg,var(--violet),var(--orange));'></span></span><b>{_ex_w[i] * 100:.1f}%</b></span></td></tr>"
+                    for i in range(_ex_n)
+                )
+                st.markdown(
+                    "<div class='cmp-title' style='margin-top:14px;'>2 · Normalization and weight average</div>"
+                    f"<table class='res-table pm-table mt-ex'><thead><tr><th class='row-h'></th>{head}<th>Weight</th></tr></thead><tbody>{rows2}</tbody></table>"
+                    f"<div class='mt-note'>Reputation matters most ({_ex_w[1] * 100:.1f}%), then Location ({_ex_w[2] * 100:.1f}%), then Fees ({_ex_w[0] * 100:.1f}%).</div>",
+                    unsafe_allow_html=True,
+                )
+            with ex_r:
+                st.markdown(
+                    "<div class='cmp-title'>3 · Consistency check</div>"
+                    f"<div class='cc-row'><span>λmax</span><b>{_ex_lmax:.3f}</b></div>"
+                    f"<div class='cc-row'><span>CI = (λmax − 3) / 2</span><b>{_ex_ci:.3f}</b></div>"
+                    "<div class='cc-row'><span>RI (n = 3)</span><b>0.58</b></div>"
+                    f"<div class='cc-row' style='border-bottom:none;'><span>CR = CI / RI</span><b class='{'ok' if _cr_ok else 'warn'}'>{_ex_cr:.3f}</b></div>"
+                    + _mt_gauge(
+                        _ex_cr, _cr_ok,
+                        "Judgments are consistent" if _cr_ok else "CR is above 0.10",
+                        "Weights can be used." if _cr_ok else "These comparisons should be revised before using the weights.",
+                    )
+                    + "<div class='mt-note'>The lecture notes stop before computing CR. Also, they mention both 7 and 2 for Reputation vs Location; this example uses 2, as in the lecture's table.</div>",
+                    unsafe_allow_html=True,
+                )
 
-    # ---- 4 · TOPSIS ------------------------------------------------------
-    with st.container(border=True):
-        st.markdown(
-            _m_title("winner_cup", ORANGE, "4 · TOPSIS — ranking companies by distance to the ideal")
-            + _m_p("TOPSIS takes the AHP weights and ranks the companies by how close each one is to the best possible solution and how far from the worst:")
-            + _m_table(
-                ["Step", "What happens", "Formula"],
-                [["1 · Normalize", "Make criteria with different units comparable", "r<sub>ij</sub> = x<sub>ij</sub> / √(Σ<sub>i</sub> x<sub>ij</sub>²)"],
-                 ["2 · Weight", "Multiply by the AHP weight", "v<sub>ij</sub> = w<sub>j</sub> · r<sub>ij</sub>"],
-                 ["3 · Ideal solutions", "A⁺ = best value per criterion, A⁻ = worst. Benefit: A⁺ is the max. Cost: A⁺ is the min.", "A⁺ = {v<sub>j</sub><sup>+</sup>}, A⁻ = {v<sub>j</sub><sup>−</sup>}"],
-                 ["4 · Distances", "Distance of each company to A⁺ and to A⁻", "S<sub>i</sub><sup>+</sup> = √Σ(v<sub>ij</sub> − v<sub>j</sub><sup>+</sup>)² &nbsp;·&nbsp; S<sub>i</sub><sup>−</sup> = √Σ(v<sub>ij</sub> − v<sub>j</sub><sup>−</sup>)²"],
-                 ["5 · Closeness", "Relative closeness to the ideal; higher is better", "C<sub>i</sub> = S<sub>i</sub><sup>−</sup> / (S<sub>i</sub><sup>+</sup> + S<sub>i</sub><sup>−</sup>)"],
-                 ["6 · Rank", "Sort companies by C<sub>i</sub> from highest to lowest", "Rank 1 = highest C<sub>i</sub>"]],
-            ),
-            unsafe_allow_html=True,
-        )
+    # ---------------------------------------------------------------- TOPSIS
+    with tab_top:
+        tp_l, tp_r = st.columns([1.5, 1.0], gap="medium")
+        with tp_l:
+            with st.container(border=True):
+                steps_t = [
+                    ("Normalize", "Make criteria with different units comparable.", "r<sub>ij</sub> = x<sub>ij</sub> / √(Σ<sub>i</sub> x<sub>ij</sub>²)"),
+                    ("Apply AHP weights", "Multiply each normalized value by its criterion weight.", "v<sub>ij</sub> = w<sub>j</sub> · r<sub>ij</sub>"),
+                    ("Find the ideal solutions", "A⁺ is the best value per criterion and A⁻ the worst.", "A⁺ = {v<sub>j</sub><sup>+</sup>} &nbsp;·&nbsp; A⁻ = {v<sub>j</sub><sup>−</sup>}"),
+                    ("Measure distances", "How far is each company from A⁺ and from A⁻?", "S<sub>i</sub><sup>±</sup> = √Σ(v<sub>ij</sub> − v<sub>j</sub><sup>±</sup>)²"),
+                    ("Closeness to the ideal", "Relative closeness; higher is better.", "C<sub>i</sub> = S<sub>i</sub><sup>−</sup> / (S<sub>i</sub><sup>+</sup> + S<sub>i</sub><sup>−</sup>)"),
+                    ("Rank", "Sort companies by C<sub>i</sub>. The highest is rank 1.", ""),
+                ]
+                tl = "".join(
+                    f"<div class='mt-tli'><div class='mt-num or'>{i + 1}</div><div><b>{t}</b><span>{d}</span>"
+                    + (f"<div class='mt-formula'>{f}</div>" if f else "")
+                    + "</div></div>"
+                    for i, (t, d, f) in enumerate(steps_t)
+                )
+                st.markdown(
+                    _mt_head("winner_cup", ORANGE, "TOPSIS in six steps", "Ranks the companies by distance to the ideal and the worst case.")
+                    + f"<div class='mt-tl'>{tl}</div>",
+                    unsafe_allow_html=True,
+                )
+        with tp_r:
+            with st.container(border=True):
+                st.markdown(
+                    _mt_head("zap", VIOLET, "Benefit vs cost criteria", "Decides what counts as ideal.")
+                    + "<div class='mt-feat'><div><span class='mt-ctype ben'>Benefit ↑</span><span style='margin-top:8px;'>Higher is better.<br><b style='display:inline;'>A⁺ = maximum</b>, <b style='display:inline;'>A⁻ = minimum</b>.</span></div></div>"
+                    "<div class='mt-feat'><div><span class='mt-ctype cost'>Cost ↓</span><span style='margin-top:8px;'>Lower is better.<br><b style='display:inline;'>A⁺ = minimum</b>, <b style='display:inline;'>A⁻ = maximum</b>.</span></div></div>"
+                    "<div class='mt-note'>The weights from AHP only scale each criterion. TOPSIS does the choosing.</div>",
+                    unsafe_allow_html=True,
+                )
 
-    # ---- 5 · Criteria reference (unchanged) ------------------------------
-    with st.container(border=True):
-        st.markdown(
-            f"<div class='cmp-title' style='font-size:16px;'>{title_icon('check', GREEN)}5 · Decision criteria reference</div>",
-            unsafe_allow_html=True,
-        )
-        meta_rows = "".join(
-            f"<tr><td><b>{esc(CRITERIA[k])}</b></td>"
-            f"<td>{'Benefit (↑ higher is better)' if CRITERIA_TYPES[k] == 'Benefit' else 'Cost (↓ lower is better)'}</td>"
-            f"<td>{esc(CRITERIA_UNITS[k])}</td>"
-            f"<td style='text-align:right;font-weight:700;color:#EA580C;'>{display_pcts[k]}%</td></tr>"
-            for k in range(5)
-        )
-        st.markdown(
-            f"<table class='res-table'><thead><tr><th>Criterion</th><th>Optimization</th><th>Measurement</th><th style='text-align:right;'>Active weight</th></tr></thead>"
-            f"<tbody>{meta_rows}</tbody></table>",
-            unsafe_allow_html=True,
-        )
+    # ---------------------------------------------------------------- Criteria
+    with tab_crit:
+        with st.container(border=True):
+            crit_rows = ""
+            for k in range(5):
+                is_ben = CRITERIA_TYPES[k] == "Benefit"
+                try:
+                    pct_v = float(display_pcts[k])
+                except (TypeError, ValueError):
+                    pct_v = 0.0
+                crit_rows += (
+                    f"<tr><td><b>{esc(CRITERIA[k])}</b></td>"
+                    f"<td><span class='mt-ctype {'ben' if is_ben else 'cost'}'>{'Benefit ↑ higher is better' if is_ben else 'Cost ↓ lower is better'}</span></td>"
+                    f"<td>{esc(CRITERIA_UNITS[k])}</td>"
+                    f"<td><span class='mt-wbar'><span class='w-track'><span class='w-fill' style='display:block;width:{min(100.0, pct_v):.1f}%;background:linear-gradient(90deg,var(--violet),var(--orange));'></span></span><b>{display_pcts[k]}%</b></span></td></tr>"
+                )
+            st.markdown(
+                _mt_head("check", GREEN, "Decision criteria reference", "How each criterion is optimized, measured and weighted right now.")
+                + "<table class='res-table' style='margin-top:10px;'><thead><tr><th>Criterion</th><th>Optimization</th><th>Measurement</th><th>Active weight</th></tr></thead>"
+                f"<tbody>{crit_rows}</tbody></table>",
+                unsafe_allow_html=True,
+            )
 
 # White hero text (same dark-purple fade as "Decision overview") on the remaining pages;
 # their sizes and spacing stay as they were.
