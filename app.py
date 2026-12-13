@@ -4840,7 +4840,9 @@ elif current_page == "results":
 elif current_page == "methodology":
     st.markdown(
         "<style>"
-        ".mt-grid{display:grid;gap:10px;}"
+        ".st-key-hero ~ [data-testid='stElementContainer']:has(> [data-testid='stMarkdown'] [data-testid='stMarkdownContainer'] > style:only-child),"
+        "*:has(> .st-key-hero) ~ [data-testid='stElementContainer']:has(> [data-testid='stMarkdown'] [data-testid='stMarkdownContainer'] > style:only-child){display:none !important;}"
+        ".st-key-hero + * .stat-grid, .stat-grid{margin-top:-7px;}"".mt-grid{display:grid;gap:10px;}"
         ".mt-steps{grid-template-columns:repeat(auto-fit,minmax(168px,1fr));margin-top:10px;}"
         ".mt-step{background:#FAFBFD;border:1px solid #EEF2F6;border-radius:14px;padding:12px 13px;}"
         ".mt-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--violet),#7C3AED);color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;box-shadow:0 3px 8px rgba(91,70,246,.28);}"
