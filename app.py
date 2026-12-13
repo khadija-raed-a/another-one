@@ -4876,7 +4876,7 @@ elif current_page == "methodology":
         ".mt-tl{position:relative;margin-top:12px;padding-left:4px;}"
         ".mt-tli{display:flex;gap:13px;padding-bottom:14px;position:relative;}"
         ".mt-tli:not(:last-child):before{content:'';position:absolute;left:12px;top:28px;bottom:2px;width:2px;background:#E3D9FA;}"
-        ".mt-tli .mt-num{margin:0;flex:none;}"
+        ".mt-tli .mt-num{margin:0;flex:none;}"".mt-tlb{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex:1;flex-wrap:wrap;min-width:0;}"".mt-tlt{flex:1 1 200px;min-width:0;}"".mt-tlf{flex:0 0 210px;margin:0;font-size:12.5px;padding:7px 12px;text-align:center;}"
         ".mt-tli b{display:block;font-size:13.5px;color:#0F172A;}"
         ".mt-tli span{display:block;font-size:12px;color:#64748B;margin-top:2px;line-height:1.45;}"
         ".mt-pm td.given{background:rgba(91,70,246,.17);color:#3B2BC4;font-weight:700;}"
@@ -5128,8 +5128,8 @@ elif current_page == "methodology":
                     ("Rank", "Sort companies by C<sub>i</sub>. The highest is rank 1.", ""),
                 ]
                 tl = "".join(
-                    f"<div class='mt-tli'><div class='mt-num or'>{i + 1}</div><div><b>{t}</b><span>{d}</span>"
-                    + (f"<div class='mt-formula'>{f}</div>" if f else "")
+                    f"<div class='mt-tli'><div class='mt-num or'>{i + 1}</div><div class='mt-tlb'><div class='mt-tlt'><b>{t}</b><span>{d}</span></div>"
+                    + (f"<div class='mt-formula mt-tlf'>{f}</div>" if f else "")
                     + "</div></div>"
                     for i, (t, d, f) in enumerate(steps_t)
                 )
