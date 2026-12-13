@@ -1461,6 +1461,12 @@ section[data-testid='stSidebar'] [data-testid='stCaptionContainer'] { color: #94
   font-variant-numeric: tabular-nums;
 }
 
+/* Larger ranking tables on Results page */
+.res-table.res-big{font-size:14.5px;margin:6px 0 8px 0;}
+.res-table.res-big th{font-size:12.5px;padding:9px 14px;}
+.res-table.res-big td{padding:11px 14px;}
+.res-table.res-big .tie-tag{font-size:11px;}
+
 /* Formula boxes on Methodology tab */
 .formula-box {
   background: #F8F7FF;
@@ -4676,8 +4682,8 @@ elif current_page == "results":
                 for _, r in ahp_sorted.iterrows()
             )
             st.markdown(
-                f"<div style='font-size:12.5px;font-weight:700;color:#4732E3;margin:2px 0 3px 0;'>AHP ranking (priority weights)</div>"
-                f"<table class='res-table'><thead><tr><th>Rank</th><th>Company</th><th style='text-align:right;'>Score</th></tr></thead>"
+                f"<div style='font-size:15px;font-weight:700;color:#4732E3;margin:4px 0 6px 0;'>AHP ranking (priority weights)</div>"
+                f"<table class='res-table res-big'><thead><tr><th>Rank</th><th>Company</th><th style='text-align:right;'>Score</th></tr></thead>"
                 f"<tbody>{rows_a}</tbody></table>",
                 unsafe_allow_html=True,
             )
@@ -4689,8 +4695,8 @@ elif current_page == "results":
                 for _, r in top_sorted.iterrows()
             )
             st.markdown(
-                f"<div style='font-size:12.5px;font-weight:700;color:#059669;margin:2px 0 3px 0;'>TOPSIS ranking (closeness to ideal)</div>"
-                f"<table class='res-table'><thead><tr><th>Rank</th><th>Company</th><th style='text-align:right;'>Score</th></tr></thead>"
+                f"<div style='font-size:15px;font-weight:700;color:#059669;margin:4px 0 6px 0;'>TOPSIS ranking (closeness to ideal)</div>"
+                f"<table class='res-table res-big'><thead><tr><th>Rank</th><th>Company</th><th style='text-align:right;'>Score</th></tr></thead>"
                 f"<tbody>{rows_t}</tbody></table>",
                 unsafe_allow_html=True,
             )
@@ -4704,7 +4710,7 @@ elif current_page == "results":
         # Compact 5-tile strip: one tile per criterion showing current weight and exact flip point
         tile_cols = st.columns(5, gap="small")
         for idx_t, r_s in sens_df.iterrows():
-            robust = r_s["_dist"] is None
+            robust = r_s["_dist"] is None or bool(pd.isna(r_s["_dist"]))
             fg = "#059669" if robust else ("#C2410C" if r_s["_dist"] <= 15 else "#334155")
             bg = "#ECFDF5" if robust else ("#FFF7ED" if r_s["_dist"] <= 15 else "#F8FAFC")
             bd = "#A7F3D0" if robust else ("#FDBA74" if r_s["_dist"] <= 15 else "#E2E8F0")
@@ -4712,12 +4718,12 @@ elif current_page == "results":
             sub_txt = "Winner stays #1 across 0–100%" if robust else f"{esc(r_s['_new'])} wins ({'-' if r_s['_at'] < r_s['_base'] else '+'}{r_s['_dist']:.0f} pts)"
             with tile_cols[idx_t]:
                 st.markdown(
-                    f"<div style='background:{bg};border:1px solid {bd};border-radius:12px;padding:10px 12px;height:100%;'>"
-                    f"<div style='font-size:12px;font-weight:700;color:#1E293B;'>{esc(r_s['Criterion'])}</div>"
-                    f"<div style='font-size:11px;color:#64748B;margin:2px 0 6px 0;'>Now <b>{esc(r_s['Base weight'])}</b></div>"
-                    f"<span style='display:inline-block;font-size:11px;font-weight:700;color:{fg};background:#FFFFFF;"
-                    f"border:1px solid {bd};border-radius:999px;padding:2px 9px;'>{badge_txt}</span>"
-                    f"<div style='font-size:11px;color:#475569;margin-top:6px;line-height:1.35;'>{sub_txt}</div>"
+                    f"<div style='background:{bg};border:1px solid {bd};border-radius:12px;padding:14px 16px;height:100%;'>"
+                    f"<div style='font-size:15px;font-weight:700;color:#1E293B;'>{esc(r_s['Criterion'])}</div>"
+                    f"<div style='font-size:13.5px;color:#64748B;margin:3px 0 9px 0;'>Now <b>{esc(r_s['Base weight'])}</b></div>"
+                    f"<span style='display:inline-block;font-size:13px;font-weight:700;color:{fg};background:#FFFFFF;"
+                    f"border:1px solid {bd};border-radius:999px;padding:3px 11px;'>{badge_txt}</span>"
+                    f"<div style='font-size:13px;color:#475569;margin-top:9px;line-height:1.45;'>{sub_txt}</div>"
                     f"</div>",
                     unsafe_allow_html=True,
                 )
